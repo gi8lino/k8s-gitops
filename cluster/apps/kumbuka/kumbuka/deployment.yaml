@@ -40,7 +40,7 @@ spec:
               memory: 16Mi
       containers:
         - name: kumbuka
-          image: ghcr.io/kumbuka-me/kumbuka:v0.69.5
+          image: ghcr.io/kumbuka-me/kumbuka:v0.69.8
           env:
             - name: KUMBUKA__DATABASE_URL
               valueFrom:
