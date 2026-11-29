@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: warden-webui
-          image: ghcr.io/gi8lino/keycloak-warden-webui:v0.21.0
+          image: ghcr.io/gi8lino/keycloak-warden-webui:v0.22.0
           imagePullPolicy: IfNotPresent
           envFrom:
             - secretRef:
@@ -43,8 +43,6 @@ spec:
                   key: WARDEN__ADMIN_TOKEN
             - name: WARDEN_WEBUI__PUBLIC_URL
               value: https://warden.${BASE_DOMAIN}
-            - name: WARDEN_WEBUI__TRUSTED_GROUP_HEADERS
-              value: X-Warden-Verified-Group
             - name: WARDEN_WEBUI__AUTH_MODE
               value: proxy
             - name: WARDEN_WEBUI__TRUSTED_PROXY_CIDRS
@@ -53,6 +51,10 @@ spec:
               value: X-Auth-Request-Email
             - name: WARDEN_WEBUI__TRUSTED_EMAIL_HEADERS
               value: X-Auth-Request-Email
+            - name: WARDEN_WEBUI__TRUSTED_GROUP_HEADERS
+              value: X-Auth-Request-Groups
+            - name: WARDEN_WEBUI__ADMIN_GROUPS
+              value: warden-admins
           ports:
             - name: webui-http
               containerPort: 8082
