@@ -52,7 +52,7 @@ spec:
             - name: WARDEN_WEBUI__TRUSTED_EMAIL_HEADERS
               value: X-Auth-Request-Email
             - name: WARDEN_WEBUI__TRUSTED_GROUP_HEADERS
-              value: X-Auth-Request-Groups
+              value: X-Warden-Verified-Group
             - name: WARDEN_WEBUI__ADMIN_GROUPS
               value: warden-admins
           ports:
