@@ -1,0 +1,74 @@
+{{- /* Warden notification envelope: incidents, manual bans and manual releases. */ -}}
+{{- $title := "Security Incident" -}}
+{{- $message := "" -}}
+{{- $time := "2006-01-02 15:04:05 UTC" -}}
+{{- if eq .Payload.Kind "incident" -}}
+  {{- $incident := .Payload.Incident -}}
+  {{- $event := $incident.EventType -}}
+  {{- if eq $incident.EventKind "admin" -}}
+    {{- $event = printf "%s %s" $incident.OperationType $incident.ResourceType -}}
+  {{- end -}}
+  {{- $message = printf "Rule: %s\nEvent: %s\nRealm: %s\nGroup: %s = %s\nCount: %d / %d" $incident.Rule $event $incident.RealmID $incident.GroupBy $incident.GroupKey $incident.Count $incident.Threshold -}}
+  {{- with $incident.Window -}}
+    {{- $message = printf "%s\nWindow: %s" $message . -}}
+  {{- end -}}
+  {{- with $incident.Distinct -}}
+    {{- $message = printf "%s\nDistinct by: %s" $message . -}}
+  {{- end -}}
+  {{- if $incident.ObserveOnly -}}
+    {{- $message = printf "%s\nMode: Observe only" $message -}}
+  {{- end -}}
+  {{- with $incident.BanDestinations -}}
+    {{- $message = printf "%s\nBan destinations: %v" $message . -}}
+  {{- end -}}
+  {{- with $incident.BanUntil -}}
+    {{- if $incident.ObserveOnly -}}
+      {{- $message = printf "%s\nHypothetical ban until: %s" $message (.UTC.Format $time) -}}
+    {{- else -}}
+      {{- $message = printf "%s\nBan requested until: %s" $message (.UTC.Format $time) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $incident.DecisionID -}}
+    {{- $message = printf "%s\nDecision: %s (revision %d)" $message . $incident.DecisionRevision -}}
+  {{- end -}}
+  {{- $message = printf "%s\nIncident: %s" $message $incident.ID -}}
+{{- else if eq .Payload.Kind "manual-ban" -}}
+  {{- $title = "Manual Ban Requested" -}}
+  {{- $action := .Payload.Manual -}}
+  {{- $message = printf "IP: %s\nReason: %s\nDestinations: %v" $action.Decision.IP $action.Reason $action.Destinations -}}
+  {{- with $action.RequestedUntil -}}
+    {{- $message = printf "%s\nRequested until: %s" $message (.UTC.Format $time) -}}
+  {{- end -}}
+  {{- $message = printf "%s\nDecision: %s (revision %d)" $message $action.Decision.ID $action.Decision.Revision -}}
+{{- else if eq .Payload.Kind "manual-release" -}}
+  {{- $title = "Manual Release Requested" -}}
+  {{- $action := .Payload.Manual -}}
+  {{- $message = printf "IP: %s\nDestinations: %v\nAggregate desired state: %s\nDecision: %s (revision %d)" $action.Decision.IP $action.Destinations $action.Decision.State $action.Decision.ID $action.Decision.Revision -}}
+{{- else -}}
+  {{- $title = "Warden Notification" -}}
+  {{- $message = printf "Unrecognized notification kind: %s" .Payload.Kind -}}
+{{- end -}}
+{{- $message = printf "%s\nTime: %s" $message (.Payload.At.UTC.Format $time) -}}
+{
+  {{- with index .Vars "channel" }}
+  "channel": {{ . | json }},
+  {{- end }}
+  "text": {{ printf "%s\n%s" $title $message | json }},
+  "mrkdwn": false,
+  "blocks": [
+    {
+      "type": "header",
+      "text": {"type": "plain_text", "text": {{ $title | json }}, "emoji": true}
+    },
+    {
+      "type": "section",
+      "text": {"type": "plain_text", "text": {{ printf "%.3000s" $message | json }}}
+    },
+    {
+      "type": "context",
+      "elements": [
+        {"type": "plain_text", "text": {{ printf "Warden notification: %s" .Payload.ID | json }}}
+      ]
+    }
+  ]
+}

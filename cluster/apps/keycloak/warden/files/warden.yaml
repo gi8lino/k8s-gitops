@@ -8,6 +8,7 @@ rules:
     actions:
       ban:
         destinations: [edge]
+        duration: 15m
       notify: [slack-bot]
   builtin.password-spraying:
     enabled: true
@@ -28,7 +29,7 @@ destinations:
       url: https://slack.com/api/chat.postMessage
       headers:
         Authorization: env:SLACK_AUTHORIZATION
-      body-template: file:/config/templates/slack-bot.json.tmpl
+      body-template: file:/config/templates/slack.json.tmpl
       template-vars:
         channel: env:SLACK_CHANNEL
       response:
