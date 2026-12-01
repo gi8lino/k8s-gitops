@@ -26,6 +26,7 @@ destinations:
       api-token: env:CLOUDFLARE_API_TOKEN
   webhook:
     slack-bot:
+      send-resolved: true
       url: https://slack.com/api/chat.postMessage
       headers:
         Authorization: env:SLACK_AUTHORIZATION
