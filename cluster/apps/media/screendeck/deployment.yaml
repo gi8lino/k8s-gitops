@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: screendeck
-          image: ghcr.io/gi8lino/screendeck:v0.14.2
+          image: ghcr.io/gi8lino/screendeck:v0.14.3
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
