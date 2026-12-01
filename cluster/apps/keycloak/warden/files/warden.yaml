@@ -1,35 +1,24 @@
----
-rules:
-  brute-force:
-    selector:
-      kind: user
-      events: [LOGIN_ERROR]
-    aggregation:
-      group-by: ip
-      threshold: 5
-      window: 1m
-    actions:
-      ban: 15m
-  password-spraying:
-    selector:
-      kind: user
-      events: [LOGIN_ERROR]
-    aggregation:
-      group-by: ip
-      distinct: user-id
-      threshold: 10
-      window: 5m
-  distributed-attack:
-    selector:
-      kind: user
-      events: [LOGIN_ERROR]
-    aggregation:
-      group-by: user-id
-      distinct: ip
-      threshold: 10
-      window: 5m
+manual:
+  destinations: [edge]
+  notify: [slack-bot]
 
-enforcements:
+rules:
+  builtin.brute-force:
+    enabled: true
+    actions:
+      ban:
+        destinations: [edge]
+      notify: [slack-bot]
+  builtin.password-spraying:
+    enabled: true
+    actions:
+      notify: [slack-bot]
+  builtin.distributed-attack:
+    enabled: true
+    actions:
+      notify: [slack-bot]
+
+destinations:
   cloudflare:
     edge:
       zone-id: env:CLOUDFLARE_ZONE_ID
