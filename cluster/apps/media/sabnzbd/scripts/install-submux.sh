@@ -48,7 +48,7 @@ tar -xzf "$archive" submux
 test -s submux
 chmod 0755 submux
 
-./submux --version
+./submux --version >/dev/null
 
 # Publish the executable after successful verification.
 mv -f submux "$binary"
