@@ -80,6 +80,7 @@ spec:
         - matchName: raw.githubusercontent.com
         - matchName: raw.githubusercontent.com # catppuccin theme
         - matchName: registry-1.docker.io
+        - matchName: release-assets.githubusercontent.com # submux
         - matchName: self-test.sabnzbd.org
         - matchPattern: docker-images-prod.*.r2.cloudflarestorage.com # docker images
       toPorts:
