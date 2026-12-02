@@ -77,7 +77,6 @@ spec:
         - matchName: pkg-containers.githubusercontent.com # catppuccin theme
         - matchName: production.cloudflare.docker.com
         - matchName: pypi.org
-        - matchName: raw.githubusercontent.com
         - matchName: raw.githubusercontent.com # catppuccin theme
         - matchName: registry-1.docker.io
         - matchName: release-assets.githubusercontent.com # submux
