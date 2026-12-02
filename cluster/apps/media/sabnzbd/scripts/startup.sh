@@ -5,8 +5,8 @@ if ! command -v mkvmerge >/dev/null; then
   exit 1
 fi
 
-if [ ! -f /opt/sabnzbd/scripts/merge_subtitles.sh ]; then
-  echo "merge_subtitles.sh not found"
+if [ ! -f /opt/sabnzbd/scripts/submux ]; then
+  echo "submux not found"
   exit 1
 fi
 
