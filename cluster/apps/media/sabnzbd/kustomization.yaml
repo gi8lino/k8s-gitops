@@ -24,19 +24,27 @@ configMapGenerator:
 generatorOptions:
   disableNameSuffixHash: true
 patches:
-  - patch: |-
-      - op: add
-        path: /metadata/annotations
-        value:
-          kustomize.toolkit.fluxcd.io/substitute: disabled
-    target:
+  - target:
       kind: ConfigMap
       name: merge-subtitles
-  - patch: |-
+    patch: |-
       - op: add
         path: /metadata/annotations
         value:
           kustomize.toolkit.fluxcd.io/substitute: disabled
-    target:
+  - target:
       kind: ConfigMap
       name: sabnzbd-startup
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          kustomize.toolkit.fluxcd.io/substitute: disabled
+  - target:
+      kind: ConfigMap
+      name: sabnzbd-submux-init
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          kustomize.toolkit.fluxcd.io/substitute: disabled
