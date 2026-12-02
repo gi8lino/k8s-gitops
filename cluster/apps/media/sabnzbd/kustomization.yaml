@@ -14,13 +14,13 @@ configMapGenerator:
     name: sabnzbd-external-access-controls
     namespace: media
   - files:
-      - ./scripts/merge_subtitles.sh
-    name: merge-subtitles
-    namespace: media
-  - files:
       - ./scripts/startup.sh
     name: sabnzbd-startup
     namespace: media
+  - name: sabnzbd-submux-init
+    namespace: media
+    files:
+      - scripts/install-submux.sh
 generatorOptions:
   disableNameSuffixHash: true
 patches:
