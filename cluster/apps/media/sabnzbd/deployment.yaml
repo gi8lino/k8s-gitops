@@ -29,7 +29,7 @@ spec:
           env:
             # renovate: datasource=github-releases depName=gi8lino/submux
             - name: SUBMUX_VERSION
-              value: v0.0.1
+              value: v0.1.0
           securityContext:
             runAsNonRoot: true
             runAsUser: 2000
