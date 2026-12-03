@@ -8,7 +8,9 @@ spec:
   interval: 20m
   ref:
     branch: master
-  url: https://github.com/gi8lino/k8s-gitops
+  url: ssh://git@github.com/gi8lino/k8s-gitops.git
+  secretRef:
+    name: cluster-git-auth
   ignore: |
     # exclude all
     /*
