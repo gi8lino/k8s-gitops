@@ -8,7 +8,19 @@
 kubectl create namespace flux-system
 ```
 
-4. Add the Flux GPG key in-order for Flux to decrypt SOPS secrets
+4. Create the GitHub SSH secret for Flux
+
+```bash
+flux create secret git cluster-git-auth \
+  --namespace=flux-system \
+  --url=ssh://git@github.com/gi8lino/k8s-gitops.git \
+  --ssh-key-algorithm=ecdsa \
+  --ssh-ecdsa-curve=p384
+```
+
+Add the public key printed by Flux as a read-only [deploy key for this repository](https://github.com/gi8lino/k8s-gitops/settings/keys).
+
+5. Add the Flux GPG key in-order for Flux to decrypt SOPS secrets
 
 ```bash
 gpg --export-secret-keys --armor "${FLUX_KEY_FP}" |
@@ -17,15 +29,16 @@ kubectl create secret generic sops-gpg \
     --from-file=sops.asc=/dev/stdin
 ```
 
-5. Update `cluster-secrets.yaml` with your settings
-6. Apply `cluster-settings.yaml`
+6. Update `cluster-secrets.yaml` with your settings
+7. Apply `cluster-settings.yaml`
 
 ```bash
 kubectl apply -f cluster/flux/vars/cluster-settings.yaml
 ```
 
-7. Bootstrap cluster
+8. Bootstrap cluster
 
-```bash
+````bash
 kubectl apply --kustomize=./cluster/flux
-```
+```:w
+````
