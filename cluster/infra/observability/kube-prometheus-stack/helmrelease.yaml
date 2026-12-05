@@ -72,8 +72,6 @@ spec:
             webhook_configs:
               - send_resolved: true
                 url: https://heartbeats.tools.${BASE_DOMAIN}/api/heartbeat/watchdog-prometheus
-              - send_resolved: true
-                url: https://overdue.tools.${BASE_DOMAIN}/watchdog/checkin
           - name: slack
             slack_configs:
               - channel: "#alertmanager"
@@ -325,7 +323,7 @@ spec:
                       completed:
                         - status
                         - conditions
-                        - '[type=Completed]'
+                        - "[type=Completed]"
                         - status
                     each:
                       type: Gauge
@@ -333,7 +331,7 @@ spec:
                         path:
                           - status
                           - conditions
-                          - '[type=Completed]'
+                          - "[type=Completed]"
                           - lastTransitionTime
                         nilIsZero: true
                   - name: backup_finished
