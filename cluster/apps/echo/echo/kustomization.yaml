@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - networkpolicies/
   - deployment.yaml
+  - httproute.yaml
   - prometheusrule.yaml
   - secrets.yaml
   - securitypolicy.yaml
