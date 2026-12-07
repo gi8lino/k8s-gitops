@@ -33,7 +33,7 @@ spec:
               memory: 16Mi
       containers:
         - name: echo
-          image: ghcr.io/containeroo/echo:v0.1.0
+          image: ghcr.io/containeroo/echo:v0.2.0
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
@@ -46,7 +46,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: echo-postgres-app
-                  key: jdbc-uri
+                  key: uri
           envFrom:
             - secretRef:
                 name: echo
