@@ -1,0 +1,15 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: echo-postgres
+  namespace: echo
+  annotations:
+    monitoring.gitops/backup-max-age-seconds: "93600"
+spec:
+  schedule: "0 0 3 * * *"
+  cluster:
+    name: echo-postgres
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io

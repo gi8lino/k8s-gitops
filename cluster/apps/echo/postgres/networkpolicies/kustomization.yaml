@@ -1,0 +1,9 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - cloudnative-pg-egress-echo-postgres.yaml
+  - cnpg-postgres-initdb.yaml
+  - cnpg-postgres.yaml
+  - garage-backup-ingress-echo-postgres.yaml
+  - prometheus-egress-echo-postgres.yaml

@@ -1,0 +1,19 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: echo
+  namespace: echo
+spec:
+  groups:
+    - name: echo.rules
+      rules:
+        - alert: EchoNotificationBacklog
+          expr: echo_pending_deliveries > 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Echo has pending notifications"
+            description: >
+              The delivery queue has remained nonempty for five minutes.

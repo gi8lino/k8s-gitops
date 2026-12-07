@@ -1,0 +1,45 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: echo
+  namespace: echo
+spec:
+  description: "Policy for echo"
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: echo
+      app.kubernetes.io/component: echo
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+            gateway.envoyproxy.io/owning-gateway-namespace: network
+            "k8s:io.kubernetes.pod.namespace": network
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toEndpoints:
+        - matchLabels:
+            cnpg.io/cluster: echo-postgres
+            cnpg.io/podRole: instance
+            "k8s:io.kubernetes.pod.namespace": echo
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+            - port: "8000" # /healthz endpoint
+              protocol: TCP

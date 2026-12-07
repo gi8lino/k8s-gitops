@@ -1,0 +1,22 @@
+---
+aqqpiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: echo-postgres
+  namespace: echo
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.6
+  storage:
+    size: 20Gi
+  bootstrap:
+    initdb:
+      database: echo
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: echo
+  monitoring:
+    enablePodMonitor: true
+    disableDefaultQueries: true

@@ -7,6 +7,7 @@ resources:
   - cloudflare-operator.yaml
   - cnpg-system.yaml
   - debug.yaml
+  - echo.yaml
   - filebrowser.yaml
   - garage-backup.yaml
   - gitlab.yaml

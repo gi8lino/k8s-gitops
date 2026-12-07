@@ -1,0 +1,22 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: garage-backup-ingress-echo-postgres
+  namespace: garage-backup
+spec:
+  description: Allow Keycloak PostgreSQL backup traffic
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: garage-backup
+      app.kubernetes.io/name: garage
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            cnpg.io/cluster: echo-postgres
+            cnpg.io/podRole: instance
+            "k8s:io.kubernetes.pod.namespace": echo
+      toPorts:
+        - ports:
+            - port: "3900"
+              protocol: TCP

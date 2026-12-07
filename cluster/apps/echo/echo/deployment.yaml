@@ -1,0 +1,82 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo
+  namespace: echo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: echo
+      app.kubernetes.io/component: echo
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: echo
+        app.kubernetes.io/component: echo
+    spec:
+      initContainers:
+        - name: never
+          image: ghcr.io/containeroo/never:v0.13.1
+          args:
+            - --http.echo.address=https://echo-postgres-healthz:8000/healthz
+            - --http.echo.skip-tls-verify=true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 10m
+              memory: 16Mi
+      containers:
+        - name: echo
+          image: ghcr.io/containeroo/echo:v0.1.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: TZ
+              value: Europe/Zurich
+            - name: ECHO__METRICS
+              value: "true"
+            - name: ECHO__PUBLIC_URL
+              value: https://echo.${BASE_DOMAIN}
+            - name: ECHO__DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: echo-postgres-app
+                  key: jdbc-uri
+          envFrom:
+            - secretRef:
+                name: echo
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: management
+              containerPort: 8081
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: management
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: management
+            failureThreshold: 30
+            timeoutSeconds: 2
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: management
+            failureThreshold: 2
+            periodSeconds: 30
+          resources:
+            requests:
+              memory: 256Mi
+              cpu: 100m
+            limits:
+              memory: 256Mi
+              cpu: 100m
+      automountServiceAccountToken: false
