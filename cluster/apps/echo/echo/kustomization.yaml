@@ -6,5 +6,5 @@ resources:
   - deployment.yaml
   - httproute.yaml
   - prometheusrule.yaml
-  - secrets.yaml
+  - secret.yaml
   - service.yaml
