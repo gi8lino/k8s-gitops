@@ -11,4 +11,5 @@ spec:
       targetPort: http
   type: ClusterIP
   selector:
-    app: echo
+    app.kubernetes.io/name: echo
+    app.kubernetes.io/component: echo
