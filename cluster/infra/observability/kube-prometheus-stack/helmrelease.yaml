@@ -71,7 +71,7 @@ spec:
           - name: echo
             webhook_configs:
               - send_resolved: true
-                url: https://echo.tools.${BASE_DOMAIN}/ping/watchdog-prometheus
+                url: https://echo.tools.${BASE_DOMAIN}/ping/prometheus-watchdog
           - name: heartbeats
             webhook_configs:
               - send_resolved: true
