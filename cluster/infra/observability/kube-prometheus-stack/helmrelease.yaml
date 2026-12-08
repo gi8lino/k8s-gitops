@@ -100,11 +100,12 @@ spec:
           receiver: slack # default receiver
           repeat_interval: 2h
           routes:
-            - job_name: echo
-              scrape_interval: 60s
-              static_configs:
-                - targets:
-                    - echo.${BASE_DOMAIN}
+            - receiver: echo
+              matchers:
+                - alertname = Watchdog
+              repeat_interval: 15m
+              group_wait: 0s # no wait
+              group_interval: 10s
             - receiver: heartbeats
               matchers:
                 - alertname = Watchdog
@@ -536,11 +537,16 @@ spec:
               - targets:
                   - vpn.srv.${BASE_DOMAIN}:9633
                   - tools.srv.${BASE_DOMAIN}:9633
-          - job_name: echo
+          - job_name: echo-k8s
             scrape_interval: 60s
             static_configs:
               - targets:
-                  - heartbeats.${BASE_DOMAIN}
+                  - echo.${BASE_DOMAIN}
+          - job_name: echo-tools
+            scrape_interval: 60s
+            static_configs:
+              - targets:
+                  - echo.tools.${BASE_DOMAIN}
           - job_name: heartbeats
             scrape_interval: 60s
             static_configs:
