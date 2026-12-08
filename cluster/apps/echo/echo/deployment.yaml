@@ -47,6 +47,16 @@ spec:
                 secretKeyRef:
                   name: echo-postgres-app
                   key: uri
+            - name: ECHO__LOCAL_LOGIN
+              value: "true"
+            - name: ECHO__AUTH_MODE
+              value: proxy
+            - name: ECHO__ALLOW_USER_REGISTRATION
+              value: "true"
+            - name: ECHO__TRUSTED_PROXY_CIDRS
+              value: "*"
+            - name: ECHO__TRUSTED_USERNAME_HEADERS
+              value: X-Auth-Request-Email
           envFrom:
             - secretRef:
                 name: echo
