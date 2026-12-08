@@ -47,6 +47,8 @@ spec:
                 secretKeyRef:
                   name: echo-postgres-app
                   key: uri
+            - name: ECHO__METRICS
+              value: "true"
             - name: ECHO__AUTH_MODE
               value: oidc
             - name: ECHO__ALLOW_USER_REGISTRATION
