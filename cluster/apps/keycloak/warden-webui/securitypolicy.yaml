@@ -27,5 +27,11 @@ spec:
             - name: Authorization
               valuePrefix: "Bearer "
         claimToHeaders:
+          - claim: sub
+            header: X-Auth-Request-Subject
+          - claim: preferred_username
+            header: X-Auth-Request-User
           - claim: email
             header: X-Auth-Request-Email
+          - claim: name
+            header: X-Auth-Request-Name
