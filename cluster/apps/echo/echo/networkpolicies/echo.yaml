@@ -52,3 +52,9 @@ spec:
         - ports:
             - port: "10443" # oidc: to access load balancer (https://sso.${BASE_DOMAIN})
               protocol: TCP
+    - toFQDNs:
+        - matchName: slack.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
