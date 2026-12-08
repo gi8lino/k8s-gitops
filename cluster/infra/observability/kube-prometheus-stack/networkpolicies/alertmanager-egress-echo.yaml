@@ -15,4 +15,4 @@ spec:
         - matchName: echo.tools.${BASE_DOMAIN}
       toPorts:
         - ports:
-            - port: "443"
+            - port: "8081"
