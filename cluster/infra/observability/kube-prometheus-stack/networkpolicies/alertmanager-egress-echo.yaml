@@ -1,0 +1,18 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: alertmanager-egress-echo
+  namespace: observability
+spec:
+  description: "Policy for alertmanager-egress-echo"
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: alertmanager
+      app.kubernetes.io/instance: kube-prometheus-stack-alertmanager
+  egress:
+    - toFQDNs:
+        - matchName: echo.tools.${BASE_DOMAIN}
+      toPorts:
+        - ports:
+            - port: "443"
