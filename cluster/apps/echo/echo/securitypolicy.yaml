@@ -1,37 +1,66 @@
 ---
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: SecurityPolicy
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
-  name: ${BASE_DOMAIN/./-}-sso
+  name: echo
   namespace: echo
+  annotations:
+    cloudflare-operator.io/ignore: "true"
 spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      name: echo-internal
-  oidc:
-    provider:
-      issuer: https://sso.${BASE_DOMAIN}/realms/hq
-    clientID: envoy-primary
-    clientSecret:
-      name: ${BASE_DOMAIN/./-}-sso-client-secret
-    forwardAccessToken: true
-  jwt:
-    providers:
-      - name: echo-sso
-        issuer: https://sso.${BASE_DOMAIN}/realms/hq
-        remoteJWKS:
-          uri: https://sso.${BASE_DOMAIN}/realms/hq/protocol/openid-connect/certs
-        extractFrom:
-          headers:
-            - name: Authorization
-              valuePrefix: "Bearer "
-        claimToHeaders:
-          - claim: sub
-            header: X-Auth-Request-Subject
-          - claim: preferred_username
-            header: X-Auth-Request-User
-          - claim: email
-            header: X-Auth-Request-Email
-          - claim: name
-            header: X-Auth-Request-Name
+  parentRefs:
+    - name: envoy-internal
+      namespace: network
+      sectionName: https
+  hostnames:
+    - echo.${BASE_DOMAIN}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: echo
+          port: 8000
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: echo-machine
+  namespace: echo
+  annotations:
+    cloudflare-operator.io/ignore: "true"
+spec:
+  parentRefs:
+    - name: envoy-internal
+      namespace: network
+      sectionName: https
+  hostnames:
+    - echo.${BASE_DOMAIN}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ping
+        - path:
+            type: PathPrefix
+            value: /api/v1
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            remove:
+              - X-Forwarded-User
+              - Remote-User
+              - X-Auth-Request-User
+              - X-Auth-Request-Subject
+              - X-Forwarded-Email
+              - X-Auth-Request-Email
+              - X-Authentik-Email
+              - X-Forwarded-Name
+              - X-Auth-Request-Name
+              - X-Auth-Request-Preferred-Username
+              - X-Authentik-Name
+              - X-Forwarded-Groups
+              - X-Auth-Request-Groups
+      backendRefs:
+        - name: echo
+          port: 8000
