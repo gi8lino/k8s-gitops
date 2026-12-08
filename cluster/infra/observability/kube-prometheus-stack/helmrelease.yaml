@@ -546,7 +546,7 @@ spec:
             scrape_interval: 60s
             static_configs:
               - targets:
-                  - echo.tools.${BASE_DOMAIN}
+                  - echo.echo.svc.cluster.local:8081
           - job_name: heartbeats
             scrape_interval: 60s
             static_configs:
