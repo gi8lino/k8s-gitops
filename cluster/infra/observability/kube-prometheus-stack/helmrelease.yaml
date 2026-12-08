@@ -537,18 +537,22 @@ spec:
               - targets:
                   - vpn.srv.${BASE_DOMAIN}:9633
                   - tools.srv.${BASE_DOMAIN}:9633
-          - job_name: echo-k8s
-            scrape_interval: 60s
-            static_configs:
-              - targets:
-                  - echo.${BASE_DOMAIN}
-          - job_name: echo-tools
-            scrape_interval: 60s
-            static_configs:
-              - targets:
-                  - echo.echo.svc.cluster.local:8081
           - job_name: heartbeats
             scrape_interval: 60s
             static_configs:
               - targets:
                   - heartbeats.tools.${BASE_DOMAIN}
+          - job_name: echo-k8s
+            scrape_interval: 60s
+            metrics_path: /metrics
+            scheme: http
+            static_configs:
+              - targets:
+                  - echo.echo.svc.cluster.local:8081
+          - job_name: echo-tools
+            scrape_interval: 60s
+            metrics_path: /metrics
+            scheme: http
+            static_configs:
+              - targets:
+                  - echo.tools.${BASE_DOMAIN}:8081
