@@ -7,5 +7,4 @@ resources:
   - httproute.yaml
   - prometheusrule.yaml
   - secrets.yaml
-  - securitypolicy.yaml
   - service.yaml

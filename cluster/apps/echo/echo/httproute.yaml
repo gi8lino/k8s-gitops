@@ -20,4 +20,4 @@ spec:
             value: /
       backendRefs:
         - name: echo
-          port: 8080
+          port: 8000
