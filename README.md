@@ -46,6 +46,12 @@ These directories are not tracked by Flux but are useful nonetheless:
 
 ---
 
+## Network policies
+
+Cilium controls pod ingress and egress. See the [network policy conventions](.github/docs/networkpolicies.md) for choosing selectors, Service references, and validating policies against the live cluster.
+
+---
+
 ## 🔐 Identity and Access
 
 Keycloak provides one SSO realm, while application authorization is divided

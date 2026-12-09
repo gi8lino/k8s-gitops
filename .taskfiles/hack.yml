@@ -21,9 +21,9 @@ tasks:
       - ./hack/generate_secret_templates.sh
     silent: true
   check-selectors:
-    desc: Check that network policy matchLabels selectors match live pods
+    desc: Check live network policy selectors and Service dependencies
     cmds:
-      - python3 ./hack/check-policy-selectors.py
+      - python3 ./hack/check-policy-selectors.py {{.CLI_ARGS}}
     silent: true
   check-flux-deps:
     desc: Check Flux dependsOn graph and generate Graphviz dependency files

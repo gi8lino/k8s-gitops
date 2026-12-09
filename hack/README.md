@@ -4,12 +4,35 @@ This directory contains useful scripts.
 
 ## Contents
 
+- **check-policy-selectors.py** validates live network policy selectors and Service dependencies
 - **cleanup_k8up_jobs.sh** cleans up stuck k8up jobs
 - **generate_renovate_app_scopes.sh** generates Renovate app-scoped package rules for Docker updates
 - **`task hack:k`** generates `kustomization.yaml` files with `kustomizer`
 - **generate_secret_templates.sh** generates `secret.template` files for SOPS-encrypted Kubernetes secrets
 - **list_helmrelease_namespaces.sh** prints namespaces used by HelmRelease manifests
 - **update_slack_helmrelease_alert.sh** updates HelmRelease alert eventSources with discovered namespaces
+
+## check-policy-selectors
+
+```console
+task hack:check-selectors
+task hack:check-selectors -- --strict
+```
+
+Checks live Cilium and Kubernetes network policies against pods, Services and
+EndpointSlices in the current kubectl context. Requires Python 3, kubectl and
+cluster-wide list access to these resources and namespaces. No cluster resources
+are modified.
+
+Exit codes: `0` no errors, `1` validation errors (or warnings with `--strict`),
+`2` kubectl or argument errors. See [network policy conventions](../.github/docs/networkpolicies.md)
+for diagnostic meanings and limitations.
+
+Run tests without cluster access:
+
+```console
+python3 -m unittest discover -s hack/tests -p test_check_policy_selectors.py
+```
 
 ## cleanup_k8up_jobs
 
