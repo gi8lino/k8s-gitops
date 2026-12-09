@@ -68,7 +68,11 @@ spec:
                   - start_time: 09:00
                     end_time: 23:30
         receivers:
-          - name: echo
+          - name: echo-k8s
+            webhook_configs:
+              - send_resolved: true
+                url: https://echo.tools.${BASE_DOMAIN}/ping/prometheus-watchdog
+          - name: echo-tools
             webhook_configs:
               - send_resolved: true
                 url: https://echo.tools.${BASE_DOMAIN}/ping/prometheus-watchdog
@@ -100,7 +104,13 @@ spec:
           receiver: slack # default receiver
           repeat_interval: 2h
           routes:
-            - receiver: echo
+            - receiver: echo-k8s
+              matchers:
+                - alertname = Watchdog
+              repeat_interval: 15m
+              group_wait: 0s # no wait
+              group_interval: 10s
+            - receiver: echo-tools
               matchers:
                 - alertname = Watchdog
               repeat_interval: 15m
