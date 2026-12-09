@@ -552,7 +552,7 @@ spec:
           - job_name: echo-tools
             scrape_interval: 60s
             metrics_path: /metrics
-            scheme: http
+            scheme: https
             static_configs:
               - targets:
-                  - echo.tools.${BASE_DOMAIN}:8081
+                  - echo.tools.${BASE_DOMAIN}:443

@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - echo.yaml
   - envoy-gateway-egress-keycloak.yaml
+  - prometheus-egress-echo.yaml

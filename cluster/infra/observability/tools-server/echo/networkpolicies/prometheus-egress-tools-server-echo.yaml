@@ -1,0 +1,19 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: prometheus-egress-tools-server-echo
+  namespace: observability
+spec:
+  description: "Policy for prometheus-egress-tools-server-echo"
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: kube-prometheus-stack-prometheus
+      app.kubernetes.io/name: prometheus
+  egress:
+    - toFQDNs:
+        - matchName: echo.tools.${BASE_DOMAIN}
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
