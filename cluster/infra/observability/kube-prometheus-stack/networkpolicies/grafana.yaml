@@ -42,20 +42,18 @@ spec:
         - ports:
             - port: "6443"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: prometheus
-            app.kubernetes.io/instance: kube-prometheus-stack-prometheus
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: kube-prometheus-stack-prometheus
+            namespace: observability
       toPorts:
         - ports:
             - port: "9090"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: alertmanager
-            app.kubernetes.io/instance: kube-prometheus-stack-alertmanager
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: kube-prometheus-stack-alertmanager
+            namespace: observability
       toPorts:
         - ports:
             - port: "9093"

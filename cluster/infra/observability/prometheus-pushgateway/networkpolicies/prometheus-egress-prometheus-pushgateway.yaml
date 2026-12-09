@@ -11,11 +11,10 @@ spec:
       app.kubernetes.io/instance: kube-prometheus-stack-prometheus
       app.kubernetes.io/name: prometheus
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: prometheus-pushgateway
-            app.kubernetes.io/name: prometheus-pushgateway
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: pushgateway
+            namespace: observability
       toPorts:
         - ports:
             - port: "9091"

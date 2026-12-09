@@ -11,11 +11,10 @@ spec:
       app.kubernetes.io/instance: kube-prometheus-stack-prometheus
       app.kubernetes.io/name: prometheus
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: prometheus-smartctl-exporter
-            app.kubernetes.io/instance: prometheus-smartctl-exporter
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: smartctl-exporter
+            namespace: observability
       toPorts:
         - ports:
             - port: "9633"

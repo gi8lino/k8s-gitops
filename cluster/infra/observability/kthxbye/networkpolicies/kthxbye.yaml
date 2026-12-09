@@ -31,11 +31,10 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: kube-prometheus-stack-alertmanager
-            app.kubernetes.io/name: alertmanager
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: kube-prometheus-stack-alertmanager
+            namespace: observability
       toPorts:
         - ports:
             - port: "9093"

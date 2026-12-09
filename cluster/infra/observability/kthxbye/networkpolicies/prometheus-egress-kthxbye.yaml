@@ -11,10 +11,10 @@ spec:
       app.kubernetes.io/instance: kube-prometheus-stack-prometheus
       app.kubernetes.io/name: prometheus
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: kthxbye
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: kthxbye
+            namespace: observability
       toPorts:
         - ports:
             - port: "8080"

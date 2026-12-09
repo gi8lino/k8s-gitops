@@ -11,11 +11,10 @@ spec:
       app.kubernetes.io/instance: kube-prometheus-stack-prometheus
       app.kubernetes.io/name: prometheus
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: echo
-            app.kubernetes.io/component: echo
-            "k8s:io.kubernetes.pod.namespace": echo
+    - toServices:
+        - k8sService:
+            serviceName: echo
+            namespace: echo
       toPorts:
         - ports:
             - port: "8081"
