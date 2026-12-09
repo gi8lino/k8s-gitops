@@ -60,18 +60,18 @@ spec:
         - ports:
             - port: "10443" # oidc: to access load balancer (https://sso.${BASE_DOMAIN})
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: mailbridge
-            "k8s:io.kubernetes.pod.namespace": kumbuka
+    - toServices:
+        - k8sService:
+            serviceName: mailbridge
+            namespace: kumbuka
       toPorts:
         - ports:
             - port: "8080"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: html2pdf
-            "k8s:io.kubernetes.pod.namespace": kumbuka
+    - toServices:
+        - k8sService:
+            serviceName: html2pdf
+            namespace: kumbuka
       toPorts:
         - ports:
             - port: "8080"

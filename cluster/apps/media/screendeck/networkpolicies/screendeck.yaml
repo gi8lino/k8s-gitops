@@ -35,10 +35,10 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: plex
-            "k8s:io.kubernetes.pod.namespace": media
+    - toServices:
+        - k8sService:
+            serviceName: plex
+            namespace: media
       toPorts:
         - ports:
             - port: "32400"

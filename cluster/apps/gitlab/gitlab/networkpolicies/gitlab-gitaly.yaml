@@ -44,11 +44,10 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            app: webservice
-            release: gitlab
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-webservice-default
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "8181"

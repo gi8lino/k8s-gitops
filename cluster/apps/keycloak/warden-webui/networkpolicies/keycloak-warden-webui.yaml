@@ -32,11 +32,10 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: keycloak-warden
-            app.kubernetes.io/component: keycloak-warden
-            "k8s:io.kubernetes.pod.namespace": keycloak
+    - toServices:
+        - k8sService:
+            serviceName: keycloak-warden
+            namespace: keycloak
       toPorts:
         - ports:
             - port: "8080"

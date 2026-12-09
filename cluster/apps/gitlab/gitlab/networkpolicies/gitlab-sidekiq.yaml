@@ -45,11 +45,10 @@ spec:
         - ports:
             - port: "3900"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app: registry
-            release: gitlab
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-registry
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "5000"
@@ -72,11 +71,10 @@ spec:
         - ports:
             - port: "6379"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app: gitaly
-            release: gitlab
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-gitaly
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "8075"

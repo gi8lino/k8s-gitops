@@ -59,26 +59,26 @@ spec:
         - ports:
             - port: "80"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: prowlarr
-            "k8s:io.kubernetes.pod.namespace": media
+    - toServices:
+        - k8sService:
+            serviceName: prowlarr
+            namespace: media
       toPorts:
         - ports:
             - port: "9696"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: plex
-            "k8s:io.kubernetes.pod.namespace": media
+    - toServices:
+        - k8sService:
+            serviceName: plex
+            namespace: media
       toPorts:
         - ports:
             - port: "32400"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: sabnzbd
-            "k8s:io.kubernetes.pod.namespace": media
+    - toServices:
+        - k8sService:
+            serviceName: sabnzbd
+            namespace: media
       toPorts:
         - ports:
             - port: "8080"
