@@ -71,7 +71,7 @@ spec:
           - name: echo-k8s
             webhook_configs:
               - send_resolved: true
-                url: https://echo.tools.${BASE_DOMAIN}/ping/prometheus-watchdog
+                url: http://echo.echo.svc.cluster.local:8080/ping/prometheus-watchdog
           - name: echo-tools
             webhook_configs:
               - send_resolved: true
