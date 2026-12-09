@@ -11,11 +11,10 @@ spec:
       gateway.envoyproxy.io/owning-gateway-name: envoy-internal
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: dozzle
-            app.kubernetes.io/instance: dozzle
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: dozzle
+            namespace: observability
       toPorts:
         - ports:
             - port: "8080"

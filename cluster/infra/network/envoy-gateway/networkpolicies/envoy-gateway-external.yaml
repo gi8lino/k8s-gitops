@@ -64,11 +64,10 @@ spec:
         - ports:
             - port: "10443"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: keycloak
-            app.kubernetes.io/component: keycloak
-            "k8s:io.kubernetes.pod.namespace": keycloak
+    - toServices:
+        - k8sService:
+            serviceName: keycloak
+            namespace: keycloak
       toPorts:
         - ports:
             - port: "8080"

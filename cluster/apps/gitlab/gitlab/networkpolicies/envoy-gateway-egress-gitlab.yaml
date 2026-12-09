@@ -13,20 +13,18 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app: gitlab-shell
-            release: gitlab
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-gitlab-shell
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "2222"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app: webservice
-            release: gitlab
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-webservice-default
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "8181" # http-workhorse

@@ -13,10 +13,10 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: radarr
-            "k8s:io.kubernetes.pod.namespace": media
+    - toServices:
+        - k8sService:
+            serviceName: radarr
+            namespace: media
       toPorts:
         - ports:
             - port: "7878"

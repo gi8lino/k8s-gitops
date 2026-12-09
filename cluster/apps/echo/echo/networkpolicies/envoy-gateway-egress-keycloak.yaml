@@ -13,11 +13,10 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: echo
-            app.kubernetes.io/component: echo
-            "k8s:io.kubernetes.pod.namespace": echo
+    - toServices:
+        - k8sService:
+            serviceName: echo
+            namespace: echo
       toPorts:
         - ports:
             - port: "8080"

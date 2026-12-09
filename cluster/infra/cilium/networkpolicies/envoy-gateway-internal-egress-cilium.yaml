@@ -11,10 +11,15 @@ spec:
       gateway.envoyproxy.io/owning-gateway-name: envoy-internal
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
+    - toServices:
+        - k8sService:
+            serviceName: hubble-ui
+            namespace: cilium
+      toPorts:
+        - ports:
+            - port: "8081"
+              protocol: TCP
     - toEndpoints:
-        - matchLabels:
-            k8s-app: hubble-ui
-            "k8s:io.kubernetes.pod.namespace": cilium
         - matchLabels:
             k8s-app: hubble-relay
             "k8s:io.kubernetes.pod.namespace": cilium

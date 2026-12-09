@@ -13,10 +13,10 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: plex
-            "k8s:io.kubernetes.pod.namespace": media
+    - toServices:
+        - k8sService:
+            serviceName: plex
+            namespace: media
       toPorts:
         - ports:
             - port: "32400"

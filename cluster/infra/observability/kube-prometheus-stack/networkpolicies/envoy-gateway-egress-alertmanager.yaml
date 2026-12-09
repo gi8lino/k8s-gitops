@@ -13,11 +13,10 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: kube-prometheus-stack-alertmanager
-            app.kubernetes.io/name: alertmanager
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: kube-prometheus-stack-alertmanager
+            namespace: observability
       toPorts:
         - ports:
             - port: "9093"

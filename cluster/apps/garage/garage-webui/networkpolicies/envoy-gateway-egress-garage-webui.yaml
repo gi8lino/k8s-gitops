@@ -11,10 +11,10 @@ spec:
       gateway.envoyproxy.io/owning-gateway-name: envoy-internal
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: garage-webui
-            "k8s:io.kubernetes.pod.namespace": garage-backup
+    - toServices:
+        - k8sService:
+            serviceName: garage-webui
+            namespace: garage-backup
       toPorts:
         - ports:
             - port: "8080"

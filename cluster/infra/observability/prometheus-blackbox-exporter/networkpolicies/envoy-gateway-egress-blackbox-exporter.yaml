@@ -11,11 +11,10 @@ spec:
       gateway.envoyproxy.io/owning-gateway-name: envoy-internal
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: prometheus-blackbox-exporter
-            app.kubernetes.io/name: prometheus-blackbox-exporter
-            "k8s:io.kubernetes.pod.namespace": observability
+    - toServices:
+        - k8sService:
+            serviceName: blackbox-exporter
+            namespace: observability
       toPorts:
         - ports:
             - port: "9115"

@@ -13,11 +13,10 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: motus
-            app.kubernetes.io/component: motus
-            "k8s:io.kubernetes.pod.namespace": motus
+    - toServices:
+        - k8sService:
+            serviceName: motus
+            namespace: motus
       toPorts:
         - ports:
             - port: "8080"

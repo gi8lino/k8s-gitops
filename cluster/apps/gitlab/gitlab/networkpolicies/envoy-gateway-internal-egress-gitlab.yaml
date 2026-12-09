@@ -20,11 +20,10 @@ spec:
         - ports:
             - port: "3900"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app: registry
-            release: gitlab
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-registry
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "5000"

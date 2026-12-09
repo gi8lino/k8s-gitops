@@ -10,6 +10,7 @@ spec:
   type: ClusterIP
   selector:
     app.kubernetes.io/name: metube
+    app.kubernetes.io/component: web
   ports:
     - name: http
       port: 8081

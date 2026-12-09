@@ -13,11 +13,10 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: kumbuka
-            app.kubernetes.io/component: kumbuka
-            "k8s:io.kubernetes.pod.namespace": kumbuka
+    - toServices:
+        - k8sService:
+            serviceName: kumbuka
+            namespace: kumbuka
       toPorts:
         - ports:
             - port: "8080"

@@ -13,11 +13,10 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: nextcloud
-            app.kubernetes.io/component: fpm-nginx
-            "k8s:io.kubernetes.pod.namespace": nextcloud
+    - toServices:
+        - k8sService:
+            serviceName: nextcloud
+            namespace: nextcloud
       toPorts:
         - ports:
             - port: "8080"

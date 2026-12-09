@@ -13,11 +13,10 @@ spec:
       app.kubernetes.io/managed-by: envoy-gateway
       gateway.envoyproxy.io/owning-gateway-namespace: network
   egress:
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: metube
-            app.kubernetes.io/component: web
-            "k8s:io.kubernetes.pod.namespace": media
+    - toServices:
+        - k8sService:
+            serviceName: metube
+            namespace: media
       toPorts:
         - ports:
             - port: "8081"
