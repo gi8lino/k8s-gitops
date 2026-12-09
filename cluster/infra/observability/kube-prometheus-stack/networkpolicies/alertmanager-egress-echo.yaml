@@ -17,10 +17,12 @@ spec:
         - ports:
             - port: "443"
               protocol: TCP
-    - toServices:
-        - k8sServiceSelector:
-            selector:
-              matchLabels:
-                app.kubernetes.io/name: echo
-                app.kubernetes.io/component: echo
-            namespace: echo
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: echo
+            app.kubernetes.io/component: echo
+            "k8s:io.kubernetes.pod.namespace": echo
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
