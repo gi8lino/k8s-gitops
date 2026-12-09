@@ -35,15 +35,20 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            cnpg.io/cluster: motus-postgres
-            cnpg.io/podRole: instance
-            "k8s:io.kubernetes.pod.namespace": motus
+    - toServices:
+        - k8sService:
+            serviceName: motus-postgres-rw
+            namespace: motus
       toPorts:
         - ports:
             - port: "5432"
               protocol: TCP
+    - toServices:
+        - k8sService:
+            serviceName: motus-postgres-healthz
+            namespace: motus
+      toPorts:
+        - ports:
             - port: "8000" # /healthz endpoint
               protocol: TCP
     - toEndpoints:

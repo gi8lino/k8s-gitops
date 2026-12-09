@@ -21,11 +21,10 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: garage
-            app.kubernetes.io/instance: gitlab-garage
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-garage
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "3900"

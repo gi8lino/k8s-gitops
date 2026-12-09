@@ -27,11 +27,10 @@ spec:
         - ports:
             - port: "6443"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: garage-backup
-            app.kubernetes.io/name: garage
-            "k8s:io.kubernetes.pod.namespace": garage-backup
+    - toServices:
+        - k8sService:
+            serviceName: garage-backup-admin
+            namespace: garage-backup
       toPorts:
         - ports:
             - port: "3903"

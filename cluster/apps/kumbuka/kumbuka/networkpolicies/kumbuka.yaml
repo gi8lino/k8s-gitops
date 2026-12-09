@@ -36,15 +36,20 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            cnpg.io/cluster: kumbuka-postgres
-            cnpg.io/podRole: instance
-            "k8s:io.kubernetes.pod.namespace": kumbuka
+    - toServices:
+        - k8sService:
+            serviceName: kumbuka-postgres-rw
+            namespace: kumbuka
       toPorts:
         - ports:
             - port: "5432"
               protocol: TCP
+    - toServices:
+        - k8sService:
+            serviceName: kumbuka-postgres-healthz
+            namespace: kumbuka
+      toPorts:
+        - ports:
             - port: "8000" # /healthz endpoint
               protocol: TCP
     - toEndpoints:

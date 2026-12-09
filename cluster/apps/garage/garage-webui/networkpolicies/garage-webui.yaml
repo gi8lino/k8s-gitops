@@ -32,14 +32,19 @@ spec:
             dns:
               - matchPattern: "*"
     # S3_URL and GARAGE_URL connect directly; no public Gateway egress is needed.
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: garage-backup
-            app.kubernetes.io/name: garage
-            "k8s:io.kubernetes.pod.namespace": garage-backup
+    - toServices:
+        - k8sService:
+            serviceName: garage-backup
+            namespace: garage-backup
       toPorts:
         - ports:
             - port: "3900"
               protocol: TCP
+    - toServices:
+        - k8sService:
+            serviceName: garage-backup-admin
+            namespace: garage-backup
+      toPorts:
+        - ports:
             - port: "3903"
               protocol: TCP

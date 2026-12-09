@@ -56,22 +56,26 @@ spec:
         - ports:
             - port: "10443" # OIDC
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            cnpg.io/cluster: nextcloud-postgres
-            cnpg.io/podRole: instance
-            "k8s:io.kubernetes.pod.namespace": nextcloud
+    - toServices:
+        - k8sService:
+            serviceName: nextcloud-postgres-rw
+            namespace: nextcloud
       toPorts:
         - ports:
             - port: "5432"
               protocol: TCP
+    - toServices:
+        - k8sService:
+            serviceName: nextcloud-postgres-healthz
+            namespace: nextcloud
+      toPorts:
+        - ports:
             - port: "8000" # /healthz endpoint
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: valkey
-            app.kubernetes.io/instance: nextcloud-valkey
-            "k8s:io.kubernetes.pod.namespace": nextcloud
+    - toServices:
+        - k8sService:
+            serviceName: nextcloud-valkey
+            namespace: nextcloud
       toPorts:
         - ports:
             - port: "6379"

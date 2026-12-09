@@ -27,11 +27,10 @@ spec:
       toPorts:
         - ports:
             - port: "6443"
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: garage
-            app.kubernetes.io/instance: garage-backup
-            "k8s:io.kubernetes.pod.namespace": garage-backup
+    - toServices:
+        - k8sService:
+            serviceName: garage-backup
+            namespace: garage-backup
       toPorts:
         - ports:
             - port: "3900" # backup

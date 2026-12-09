@@ -30,11 +30,10 @@ spec:
               protocol: TCP
             - port: "443"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: valkey
-            app.kubernetes.io/instance: renovate-valkey
-            "k8s:io.kubernetes.pod.namespace": renovate
+    - toServices:
+        - k8sService:
+            serviceName: renovate-valkey
+            namespace: renovate
       toPorts:
         - ports:
             - port: "6379"

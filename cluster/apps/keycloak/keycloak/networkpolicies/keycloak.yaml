@@ -47,15 +47,20 @@ spec:
         - ports:
             - port: "8080" # Warden events API
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            cnpg.io/cluster: keycloak-postgres
-            cnpg.io/podRole: instance
-            "k8s:io.kubernetes.pod.namespace": keycloak
+    - toServices:
+        - k8sService:
+            serviceName: keycloak-postgres-rw
+            namespace: keycloak
       toPorts:
         - ports:
             - port: "5432"
               protocol: TCP
+    - toServices:
+        - k8sService:
+            serviceName: keycloak-postgres-healthz
+            namespace: keycloak
+      toPorts:
+        - ports:
             - port: "8000" # /healthz endpoint
               protocol: TCP
     - toFQDNs:

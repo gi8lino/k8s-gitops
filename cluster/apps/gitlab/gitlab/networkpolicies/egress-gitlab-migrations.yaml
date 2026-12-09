@@ -27,20 +27,18 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            cnpg.io/cluster: gitlab-postgres
-            cnpg.io/podRole: instance
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-postgres-rw
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "5432"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: valkey
-            app.kubernetes.io/instance: gitlab-valkey
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-valkey
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "6379"
@@ -53,11 +51,10 @@ spec:
         - ports:
             - port: "8075"
               protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: gitlab-garage
-            app.kubernetes.io/name: garage
-            "k8s:io.kubernetes.pod.namespace": gitlab
+    - toServices:
+        - k8sService:
+            serviceName: gitlab-garage
+            namespace: gitlab
       toPorts:
         - ports:
             - port: "3900"
