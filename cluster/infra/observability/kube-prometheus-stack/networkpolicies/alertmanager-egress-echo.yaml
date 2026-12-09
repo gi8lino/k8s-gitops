@@ -13,7 +13,6 @@ spec:
   egress:
     - toFQDNs:
         - matchName: echo.tools.${BASE_DOMAIN}
-        - matchName: echo.${BASE_DOMAIN}
       toPorts:
         - ports:
             - port: "443"
