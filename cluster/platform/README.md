@@ -8,5 +8,4 @@ Shared services for applications and cluster operations.
 - observability — Prometheus, Grafana, Alertmanager and supporting components
 - renovate — dependency updates and cache
 
-Each stack is reconciled independently; applications depend only on the
-services required for reconciliation or startup.
+Each stack is reconciled independently; applications depend only on the services required for reconciliation or startup.

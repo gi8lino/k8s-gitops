@@ -1,11 +1,6 @@
 ---
 version: "3"
 tasks:
-  gc:
-    desc: Run garbage collection on the gitlab registry
-    silent: false
-    cmds:
-      - kubectl exec -ti --namespace gitlab deployments/gitlab-registry -- registry garbage-collect -m /etc/docker/registry/config.yml
   checks:
     desc: Run checks on the gitlab (https://docs.gitlab.com/ee/administration/raketasks/check.html#delete-references-to-missing-artifacts)
     silent: false

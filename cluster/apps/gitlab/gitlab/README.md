@@ -8,8 +8,7 @@ The `disable-direct-login` Lua extension intercepts requests to `/users/sign_in?
 
 # Garage buckets
 
-GitLab uses the in-cluster Garage S3 endpoint at `http://gitlab-garage.gitlab.svc.cluster.local:3900`.
-The GitLab release currently reads credentials from these secrets:
+GitLab uses the in-cluster Garage S3 endpoint at `http://gitlab-garage.gitlab.svc.cluster.local:3900`. The GitLab release currently reads credentials from these secrets:
 
 - `gitlab-object-storage` for the Rails object store config
 - `gitlab-object-storage-s3cmd` for toolbox backups
@@ -64,8 +63,7 @@ garage key info <access-key-id>
 
 ## Update the GitLab secrets
 
-All GitLab storage credentials for this app live in [secret.yaml](/Users/qiwi/hq/k8s-gitops/cluster/apps/gitlab/gitlab/gitlab/secret.yaml).
-After generating a new Garage access key, replace the credentials in the relevant secret entries and re-encrypt with `sops`.
+All GitLab storage credentials for this app live in [secret.yaml](/Users/qiwi/hq/k8s-gitops/cluster/apps/gitlab/gitlab/gitlab/secret.yaml). After generating a new Garage access key, replace the credentials in the relevant secret entries and re-encrypt with `sops`.
 
 For the shared Rails object store secret (`gitlab-object-storage`), the config format is:
 

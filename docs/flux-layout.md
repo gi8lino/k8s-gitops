@@ -1,46 +1,23 @@
 # Flux layout and ownership migration
 
-The `infra`, `platform`, `apps` and `external` directories describe resource
-responsibility. They are not blanket readiness gates. Individual Flux owners
-are declared under `cluster/flux/config/`; aggregate resource kustomizations
-remain useful for offline builds but are not reconciled by a second owner.
+Historical one-time migration procedure. Do not repeat on an already migrated cluster. Keep the original inventory snapshots until migration verification is complete.
 
-- `infra`: Kubernetes networking, DNS, storage and controllers. The
-  cert-manager, Cloudflare Operator and Envoy Gateway controller releases
-  reconcile before their respective custom resource configurations.
-- `platform`: shared Garage storage and bootstrap, Keycloak identity,
-  K8up backup operator, observability and Renovate.
-- `apps`: independently reconciled logical application stacks, including the
-  databases, cache and backup schedules they own. GitLab and the media stack
-  remain grouped; no Kubernetes namespace or resource name changes.
-- `external`: SnapRAID route and tools/VPN server monitoring policies. MinIO
-  is retired; the empty historical directory is not reconciled. Scrape
-  configuration stays in the existing Prometheus HelmRelease.
+The `infra`, `platform`, `apps` and `external` directories describe resource responsibility. They are not blanket readiness gates. Individual Flux owners are declared under `cluster/flux/config/`; aggregate resource kustomizations remain useful for offline builds but are not reconciled by a second owner.
 
-The Cilium health check targets its HelmRelease so Hubble routes do not gate
-CNI readiness. Garage checks its HelmRelease and bootstrap Deployment; Keycloak
-checks its identity Deployment rather than unrelated Warden components. These
-checks do not prove S3 bucket provisioning or realm configuration. K8up checks
-its HelmRelease; monitoring is not a prerequisite for applications. Apps that
-require OIDC during startup depend on Keycloak. Global default-deny egress
-waits for Cilium, CoreDNS and the Envoy controller rather than all applications.
-Other application-specific policies are kept with their application.
+- `infra`: Kubernetes networking, DNS, storage and controllers. The cert-manager, Cloudflare Operator and Envoy Gateway controller releases reconcile before their respective custom resource configurations.
+- `platform`: shared Garage storage and bootstrap, Keycloak identity, K8up backup operator, observability and Renovate.
+- `apps`: independently reconciled logical application stacks, including the databases, cache and backup schedules they own. GitLab and the media stack remain grouped; no Kubernetes namespace or resource name changes.
+- `external`: SnapRAID route and tools/VPN server monitoring policies. MinIO is retired; the empty historical directory is not reconciled. Scrape configuration stays in the existing Prometheus HelmRelease.
 
-All new owners keep SOPS and the existing post-build substitutions, a 20-minute
-interval, and pruning enabled. The existing stateful resource definitions and
-prune behavior are unchanged. Removing a stateful stack or PVC manifest can
-still delete resources; review data retention before doing so.
+The Cilium health check targets its HelmRelease so Hubble routes do not gate CNI readiness. Garage checks its HelmRelease and bootstrap Deployment; Keycloak checks its identity Deployment rather than unrelated Warden components. These checks do not prove S3 bucket provisioning or realm configuration. K8up checks its HelmRelease; monitoring is not a prerequisite for applications. Apps that require OIDC during startup depend on Keycloak. Global default-deny egress waits for Cilium, CoreDNS and the Envoy controller rather than all applications. Other application-specific policies are kept with their application.
 
-See [the dependency graph](../../cluster/flux/DEPENDENCIES.md).
+All new owners keep SOPS and the existing post-build substitutions, a 20-minute interval, and pruning enabled. The existing stateful resource definitions and prune behavior are unchanged. Removing a stateful stack or PVC manifest can still delete resources; review data retention before doing so.
+
+See [the dependency graph](dependencies/index.md).
 
 ## Existing cluster: migrate in two separate Git revisions
 
-**Do not combine the following revisions.** Flux may garbage-collect an old
-inventory during a directory move or when its Kustomization is deleted. See
-[Flux's resource move procedure](https://fluxcd.io/flux/faq/#how-can-i-safely-move-resources-from-one-dir-to-another).
-Ensure the kubectl context is correct, the working tree is clean, backups are
-current, and the existing cluster and both old owners are healthy. Do not
-allow other changes to reconcile during this migration.
+**Do not combine the following revisions.** Flux may garbage-collect an old inventory during a directory move or when its Kustomization is deleted. See [Flux's resource move procedure](https://fluxcd.io/flux/faq/#how-can-i-safely-move-resources-from-one-dir-to-another). Ensure the kubectl context is correct, the working tree is clean, backups are current, and the existing cluster and both old owners are healthy. Do not allow other changes to reconcile during this migration.
 
 ### 1. Disable garbage collection for the old owners
 
@@ -59,16 +36,11 @@ kubectl -n flux-system get kustomizations apps infra \
 kubectl -n flux-system get kustomizations -o json > /tmp/gitops-flux-before.json
 ```
 
-Both old objects must show `false`, `Orphan`, matching generation and observed
-generation, and Ready status for the preparation Git revision. Stop if this is
-not true. Root `cluster` pruning stays enabled so it can later remove the old
-Kustomization objects, which will orphan (not delete) their inventories.
+Both old objects must show `false`, `Orphan`, matching generation and observed generation, and Ready status for the preparation Git revision. Stop if this is not true. Root `cluster` pruning stays enabled so it can later remove the old Kustomization objects, which will orphan (not delete) their inventories.
 
 ### 2. Move resources and introduce independent owners
 
-Run the migration-only directory move helper **before** extracting the final
-archive. It checks the live old owners, clean working tree and local safety
-settings. It performs only Git moves/removals, not cluster writes.
+Run the migration-only directory move helper **before** extracting the final archive. It checks the live old owners, clean working tree and local safety settings. It performs only Git moves/removals, not cluster writes.
 
 ```bash
 unzip -p ~/Downloads/k8s-gitops-flux-layout.zip hack/move_flux_layout.sh | bash
@@ -84,13 +56,7 @@ flux reconcile kustomization cluster -n flux-system --with-source
 flux get kustomizations -n flux-system
 ```
 
-The root applies the new owners and deletes the retired `apps` and `infra`
-Kustomizations. Their previously applied `deletionPolicy: Orphan` prevents
-resource deletion. New owners adopt the same resource identities, without
-changing HelmRelease names, namespaces, encrypted secrets or workloads.
-Allow dependencies to reconcile, inspect any NotReady status and reconcile
-individual owners where needed (e.g. `flux reconcile ks app-echo -n flux-system`).
-Do not manually delete workloads or remove finalizers to force ownership.
+The root applies the new owners and deletes the retired `apps` and `infra` Kustomizations. Their previously applied `deletionPolicy: Orphan` prevents resource deletion. New owners adopt the same resource identities, without changing HelmRelease names, namespaces, encrypted secrets or workloads. Allow dependencies to reconcile, inspect any NotReady status and reconcile individual owners where needed (e.g. `flux reconcile ks app-echo -n flux-system`). Do not manually delete workloads or remove finalizers to force ownership.
 
 ### 3. Verify the handoff
 
@@ -107,25 +73,15 @@ flux get helmreleases -A
 task hack:check-selectors -- --strict
 ```
 
-The inventory check verifies coverage of every previous resource ID, uniqueness
-across new owners, absence of the old owners and readiness at the applied root
-revision. It cannot prove actual connectivity, resource UIDs or data integrity;
-verify PVCs, database health, application routes and backups separately.
-Review any new resource IDs (for example, upstream generated resources).
+The inventory check verifies coverage of every previous resource ID, uniqueness across new owners, absence of the old owners and readiness at the applied root revision. It cannot prove actual connectivity, resource UIDs or data integrity; verify PVCs, database health, application routes and backups separately. Review any new resource IDs (for example, upstream generated resources).
 
 ### Rollback
 
-Do not blindly revert the layout revision: the new owners have pruning enabled.
-If rollback is required, first commit `prune: false` and `deletionPolicy: Orphan`
-for all new owners that are being removed, reconcile the root and verify that
-those live settings are observed. Then restore the preparation revision's
-layout with the old owners still orphaning, reconcile and verify ownership.
-Only re-enable old-owner pruning after the old inventories have been verified.
+Do not blindly revert the layout revision: the new owners have pruning enabled. If rollback is required, first commit `prune: false` and `deletionPolicy: Orphan` for all new owners that are being removed, reconcile the root and verify that those live settings are observed. Then restore the preparation revision's layout with the old owners still orphaning, reconcile and verify ownership. Only re-enable old-owner pruning after the old inventories have been verified.
 
 ## Fresh cluster
 
-Use the existing [bootstrap procedure](flux.md) with the final directory layout;
-there are no old owners and no migration steps to run.
+Use the existing [bootstrap procedure](flux.md) with the final directory layout; there are no old owners and no migration steps to run.
 
 ## Directory moves
 

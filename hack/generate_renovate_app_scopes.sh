@@ -80,7 +80,7 @@ done < <(
     echo '    {'
     echo "      \"description\": \"App scope: ${scope}\","
     echo '      "matchDatasources": ["docker"],'
-    echo "      \"matchPaths\": [\"${path}/**\"],"
+    echo "      \"matchFileNames\": [\"${path}/**\"],"
     echo "      \"semanticCommitScope\": \"${scope}\""
     if (( i < total - 1 )); then
       echo '    },'

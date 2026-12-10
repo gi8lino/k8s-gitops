@@ -4,18 +4,7 @@
 
 ### slack app
 
-[create a slack app](https://api.slack.com/apps/)
-in Slack, `right click` on channel to post from Alertmanager
-click on `details`
-click on `integration`
-click on `Add app`
-add your `slack app`
-goto https://api.slack.com/apps
-click on your `App`
-Under `Features` click on `Incoming Webhooks`
-Click on `Add New Webhook to Workspace` and select desired `channel`
-Copy your `Webhook URL`
-test alert:
+[create a slack app](https://api.slack.com/apps/) in Slack, `right click` on channel to post from Alertmanager click on `details` click on `integration` click on `Add app` add your `slack app` goto https://api.slack.com/apps click on your `App` Under `Features` click on `Incoming Webhooks` Click on `Add New Webhook to Workspace` and select desired `channel` Copy your `Webhook URL` test alert:
 
 ```bash
 kubectl exec -ti -n observability alertmanager-kube-prometheus-stack-alertmanager-0 -- \

@@ -1,9 +1,6 @@
 ---
 version: "3"
 includes:
-  flux: .taskfiles/flux.yml
-  gitlab: .taskfiles/gitlab.yml
   hack: .taskfiles/hack.yml
-  k8up: .taskfiles/k8up.yml
-  pre-commit: .taskfiles/pre-commit.yml
-  renovate: .taskfiles/renovate.yml
+  gitlab: .taskfiles/gitlab.yml
+  docs: .taskfiles/docs.yml

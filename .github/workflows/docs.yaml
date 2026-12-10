@@ -1,0 +1,74 @@
+---
+name: Documentation
+on:
+  push:
+    branches: [master]
+    paths:
+      - docs/**
+      - cluster/**
+      - hack/check_flux_dependencies.py
+      - hack/requirements.txt
+      - README.md
+      - kumbuka-site.yaml
+      - .kumbukaplugins
+      - .github/workflows/docs.yaml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KUMBUKA_VERSION: v0.22.1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Generate dependency documentation
+        run: |
+          python -m pip install -r hack/requirements.txt
+          python hack/check_flux_dependencies.py --check --write-overview README.md --write-docs docs/dependencies
+      - name: Install Kumbuka CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${KUMBUKA_VERSION#v}"
+          asset="kumbuka-cli_${version}_linux_amd64.tar.gz"
+          checksums="kumbuka-cli_${version}_checksums.txt"
+          url="https://github.com/kumbuka-me/cli/releases/download/${KUMBUKA_VERSION}"
+          work="$(mktemp -d)"
+          cd "$work"
+          curl --fail --silent --show-error --location --retry 3 --output "$asset" "$url/$asset"
+          curl --fail --silent --show-error --location --retry 3 --output "$checksums" "$url/$checksums"
+          sha256sum --check --ignore-missing "$checksums"
+          tar -xzf "$asset" kumbuka-cli
+          install -m 0755 kumbuka-cli "$RUNNER_TEMP/kumbuka-cli"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build documentation
+        run: |
+          kumbuka-cli plugins sync
+          kumbuka-cli build --config kumbuka-site.yaml
+          test -f site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy documentation
+        id: deployment
+        uses: actions/deploy-pages@v4

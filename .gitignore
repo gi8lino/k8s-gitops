@@ -1,2 +1,4 @@
 .venv/
 .projectatlas
+/site/
+__pycache__/

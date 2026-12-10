@@ -1,4 +1,4 @@
-# :closed_lock_with_key:&nbsp; Setting up GnuPG keys
+# GnuPG and SOPS
 
 :round_pushpin: Using SOPS with GnuPG allows to encrypt and decrypt secrets.
 

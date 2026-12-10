@@ -1,4 +1,4 @@
-# :leftwards_arrow_with_hook:&nbsp; Install pre-commit Hooks
+# Pre-commit hooks
 
 Install all pre-commit hooks so they are executed every time before a commit occurs.
 

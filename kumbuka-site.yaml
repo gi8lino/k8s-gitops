@@ -1,0 +1,29 @@
+---
+site_name: k8s-gitops
+site_url: https://gi8lino.github.io/k8s-gitops/
+source_dir: docs
+output_dir: site
+language: en
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Getting started:
+      - Initial deployment: flux.md
+      - GnuPG and SOPS: gpg.md
+      - Pre-commit: precommit.md
+  - Network policies: networkpolicies.md
+  - Dependencies:
+      - Overview: dependencies/index.md
+      - Foundation: dependencies/foundation.md
+      - Infrastructure: dependencies/infra.md
+      - Platform: dependencies/platform.md
+      - Applications: dependencies/apps.md
+      - External integrations: dependencies/external.md
+      - HelmReleases: dependencies/helm.md
+  - Maintenance: maintenance.md
+  - Migration history:
+      - Flux layout: flux-layout.md
+      - Namespaces: flux-namespaces.md
+external_links:
+  - label: GitHub
+    url: https://github.com/gi8lino/k8s-gitops

@@ -9,5 +9,4 @@ This directory contains observability apps.
 - **kube-prometheus-stack** is a comprehensive collection of Kubernetes manifests, Grafana dashboards, and Prometheus rules for observability.
 - **prometheus-blackbox-exporter** is a blackbox prober that allows probing of endpoints over HTTP, HTTPS, DNS, TCP, ICMP, and more.
 - **prometheus-pushgateway** is a service that allows you to push metrics from ephemeral and batch jobs to a Prometheus server.
-- **prometheus-smartctl-exporter** is an exporter that collects and exposes smartctl metrics.
-External server network policies now live in `cluster/external/`.
+- **prometheus-smartctl-exporter** is an exporter that collects and exposes smartctl metrics. External server network policies now live in `cluster/external/`.

@@ -1,36 +1,9 @@
 ---
 version: "3"
 tasks:
-  k:
-    desc: Run karma
-    cmds:
-      - |
-        karma \
-          -s ".img,dashboards,scripts,files" \
-          --preserve-kustomization "kustomization.yaml" \
-          --preserve-kustomization "flux/kustomization.yaml" \
-          --preserve-kustomization "flux/config/kustomization.yaml" \
-          --preserve-kustomization "flux/config/infra/kustomization.yaml" \
-          --preserve-kustomization "flux/config/platform/kustomization.yaml" \
-          --preserve-kustomization "flux/config/apps/kustomization.yaml" \
-          --preserve-kustomization "flux/config/external/kustomization.yaml" \
-          --opaque "flux/bootstrap" \
-          --suffix \
-          --mute \
-          cluster/
-    silent: true
-  s:
-    desc: Run generate_secret_templates.sh script
-    cmds:
-      - ./hack/generate_secret_templates.sh
-    silent: true
-  check-selectors:
-    desc: Check live network policy selectors and Service dependencies
-    cmds:
-      - python3 ./hack/check-policy-selectors.py {{.CLI_ARGS}}
-    silent: true
   python-env:
-    desc: Prepare the repository Python virtual environment
+    internal: true
+    desc: Prepare Python dependencies
     cmds:
       - |
         if [ ! -x .venv/bin/python ]; then
@@ -38,44 +11,26 @@ tasks:
         fi
         .venv/bin/python -m pip install -r hack/requirements.txt
     status:
-      - .venv/bin/python -c 'from importlib.metadata import version; assert version("PyYAML") == "6.0.3"'
-    silent: true
+      - .venv/bin/python -c 'from importlib.metadata import version; from pathlib import Path; assert Path("hack/requirements.txt").read_text().strip() == "PyYAML==" + version("PyYAML")'
   check-flux-deps:
-    desc: Validate Flux dependsOn and regenerate Mermaid dependency diagrams
+    desc: Validate Flux dependencies and regenerate Markdown diagrams
     deps: [python-env]
     cmds:
-      - |
-        .venv/bin/python ./hack/check_flux_dependencies.py --check \
-          --write-overview README.md \
-          --write-readme cluster/flux/DEPENDENCIES.md
-    silent: true
-  list-hr-namespaces:
-    desc: List namespaces referenced by HelmRelease manifests
+      - .venv/bin/python hack/check_flux_dependencies.py --check --write-overview README.md --write-docs docs/dependencies
+  check-selectors:
+    desc: Validate live network policies and Service dependencies
     cmds:
-      - ./hack/list_helmrelease_namespaces.sh {{.CLI_ARGS}}
-    silent: true
-  update-hr-alert:
-    desc: Update Slack HelmRelease alert namespaces
+      - python3 hack/check-policy-selectors.py {{.CLI_ARGS}}
+  test:
+    desc: Run Python and monitoring configuration tests
+    deps: [python-env]
     cmds:
-      - ./hack/update_slack_helmrelease_alert.sh --alert-file cluster/flux/runtime/notifications/slack/alert.yaml {{.CLI_ARGS}}
-    silent: true
+      - .venv/bin/python -m unittest discover -s hack/tests -p 'test_*.py'
+  test-monitoring:
+    desc: Run Prometheus rule tests (requires promtool and yq)
+    cmds:
+      - bash hack/test_monitoring_rules.sh
   renovate-app-scopes:
-    desc: Generate renovate appScopes.json5 file
+    desc: Regenerate Renovate app scope rules
     cmds:
-      - ./hack/generate_renovate_app_scopes.sh
-    silent: true
-  cleanup-images-dry:
-    desc: Cleanup CRI images
-    cmds:
-      - ./hack/cleanup_cri_images.py --sudo
-    silent: true
-  cleanup-images-run:
-    desc: Cleanup CRI images
-    cmds:
-      - ./hack/cleanup_cri_images.py --sudo --apply
-    silent: true
-  quotes:
-    desc: Remove unnecessary quotes from YAML files
-    cmds:
-      - ./hack/yaml_quote_format.py -i ./cluster/
-    silent: true
+      - bash hack/generate_renovate_app_scopes.sh

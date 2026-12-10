@@ -1,14 +1,11 @@
 # flux Directory
 
-This directory contains Flux configuration and other manifests. The Flux
-controllers themselves are reconciled from the pinned upstream OCI artifact at
-`ghcr.io/fluxcd/flux-manifests`; application manifests remain Git-backed.
+This directory contains Flux configuration and other manifests. The Flux controllers themselves are reconciled from the pinned upstream OCI artifact at `ghcr.io/fluxcd/flux-manifests`; application manifests remain Git-backed.
 
 - `repositories/oci/flux-manifests.yaml` pins the controller bundle tag and digest.
-- `bootstrap/flux-controllers.yaml` selects the existing four controllers and
-  preserves their local patches. No Flux Operator is installed.
+- `bootstrap/flux-controllers.yaml` selects the existing four controllers and preserves their local patches. No Flux Operator is installed.
 - Renovate updates the OCI tag and digest through reviewed PRs.
-- See [bootstrap and recovery instructions](../../.github/docs/flux.md).
+- See [bootstrap and recovery instructions](../../docs/flux.md).
 
 ## Contents
 
@@ -19,4 +16,4 @@ controllers themselves are reconciled from the pinned upstream OCI artifact at
 - `runtime/` is owned by `flux-runtime` and contains notifications and the GitHub receiver.
 - `DEPENDENCIES.md` describes the dependency graph.
 
-See the [layout and migration guide](../../.github/docs/flux-layout.md).
+See the [layout and migration guide](../../docs/flux-layout.md).

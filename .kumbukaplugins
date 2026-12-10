@@ -1,0 +1,8 @@
+format = 1
+
+[[plugin]]
+id = "me.kumbuka.mermaid"
+repository = "kumbuka-me/plugins"
+tag_prefix = "mermaid/v"
+asset = "mermaid"
+version = "1.8.0"
