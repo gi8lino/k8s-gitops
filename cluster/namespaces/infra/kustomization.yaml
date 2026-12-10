@@ -9,4 +9,3 @@ resources:
   - network.yaml
   - reloader.yaml
   - storage-system.yaml
-  - syncflaer.yaml
