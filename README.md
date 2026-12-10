@@ -60,12 +60,87 @@ readability, and independent leaf stacks with the same prerequisites may share
 one box. The diagram does not represent runtime service dependencies or resource
 ownership.
 
-[![Flux Kustomization dependency graph](cluster/flux/kustomizations.svg)](cluster/flux/kustomizations.svg)
+<!-- flux-dependency-graph:start -->
+
+```mermaid
+flowchart TD
+    n0["app-gitlab<br/>app-nextcloud"]:::app
+    n1["app-debug"]:::app
+    n2["app-healthchecks<br/>app-media"]:::app
+    n3["app-echo<br/>app-filebrowser<br/>app-kumbuka<br/>app-motus"]:::app
+    n4["external-tools-server<br/>external-vpn-server"]:::external
+    n5["external-snapraid"]:::external
+    n6["Independent (no dependsOn)<br/>cloudnative-pg-crds<br/>cnpg-plugin-barman-cloud-crds<br/>flux-controllers<br/>kube-prometheus-stack-crds"]:::foundation
+    n7["cluster"]:::foundation
+    n8["crds"]:::foundation
+    n9["namespaces"]:::foundation
+    n10["networkpolicies"]:::foundation
+    n11["flux-runtime"]:::foundation
+    n12["infra-cilium"]:::infra
+    n13["infra-certificates"]:::infra
+    n14["infra-envoy-gateway"]:::infra
+    n15["infra-gateways"]:::infra
+    n16["infra-coredns"]:::infra
+    n17["infra-cloudflare-config"]:::infra
+    n18["infra-barman-cloud"]:::infra
+    n19["infra-intel-gpu-plugin<br/>infra-metrics-server<br/>infra-reloader"]:::infra
+    n20["infra-cert-manager"]:::infra
+    n21["infra-cloudflare-operator"]:::infra
+    n22["infra-cnpg"]:::infra
+    n23["infra-storage"]:::infra
+    n24["platform-keycloak"]:::platform
+    n25["platform-observability"]:::platform
+    n26["platform-renovate"]:::platform
+    n27["platform-garage"]:::platform
+    n28["platform-k8up"]:::platform
+    n15 --> n0
+    n18 --> n0
+    n27 --> n0
+    n15 --> n1
+    n14 --> n10
+    n15 --> n11
+    n8 --> n12
+    n9 --> n12
+    n20 --> n13
+    n20 --> n14
+    n13 --> n15
+    n14 --> n15
+    n12 --> n16
+    n21 --> n17
+    n22 --> n18
+    n16 --> n19
+    n15 --> n2
+    n23 --> n2
+    n16 --> n20
+    n16 --> n21
+    n16 --> n22
+    n16 --> n23
+    n15 --> n24
+    n18 --> n24
+    n27 --> n24
+    n15 --> n25
+    n23 --> n25
+    n23 --> n26
+    n23 --> n27
+    n27 --> n28
+    n24 --> n3
+    n12 --> n4
+    n15 --> n5
+    n7 --> n8
+    n7 --> n9
+    classDef app fill:#f3e8ff,stroke:#7e22ce,color:#172033
+    classDef external fill:#ffedd5,stroke:#c2410c,color:#172033
+    classDef foundation fill:#e2e8f0,stroke:#64748b,color:#172033
+    classDef infra fill:#dbeafe,stroke:#2563eb,color:#172033
+    classDef platform fill:#dcfce7,stroke:#15803d,color:#172033
+```
+
+<!-- flux-dependency-graph:end -->
 
 See the [complete dependency graph](cluster/flux/DEPENDENCIES.md) for all explicit
 Kustomization and HelmRelease dependencies.
 
-Regenerate both graphs and the dependency documentation (requires PyYAML and Graphviz):
+Regenerate the Mermaid diagrams and dependency documentation (Python dependencies are installed into `.venv` by Task):
 
 ```bash
 task hack:check-flux-deps

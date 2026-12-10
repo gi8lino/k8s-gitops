@@ -18,15 +18,16 @@ This directory contains useful scripts.
 task hack:check-flux-deps
 ```
 
-Requires Python 3, PyYAML and Graphviz (`dot`). Validates the declared Flux
-`dependsOn` graph and regenerates the overview SVG, full DOT/SVG and Markdown
-summary under `cluster/flux/`. The root README embeds the overview SVG, so no
-manual diagram edits are needed when dependencies change.
+Requires Python 3. Task automatically creates `.venv` and installs the pinned
+PyYAML dependency when needed. GitHub renders the generated Mermaid diagrams
+in the root README and `cluster/flux/DEPENDENCIES.md`; no Graphviz or SVG files
+are needed. The checker validates declared `dependsOn` targets and cycles.
 
-For validation without rendering, run:
+For validation without regenerating documentation, run:
 
 ```console
-python3 hack/check_flux_dependencies.py --check
+task hack:python-env
+.venv/bin/python hack/check_flux_dependencies.py --check
 ```
 
 ## check-policy-selectors

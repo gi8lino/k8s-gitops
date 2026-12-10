@@ -29,14 +29,24 @@ tasks:
     cmds:
       - python3 ./hack/check-policy-selectors.py {{.CLI_ARGS}}
     silent: true
-  check-flux-deps:
-    desc: Validate Flux dependsOn and regenerate dependency documentation
+  python-env:
+    desc: Prepare the repository Python virtual environment
     cmds:
       - |
-        python3 ./hack/check_flux_dependencies.py --check \
-          --write-dot cluster/flux/dependencies.dot \
-          --write-svg cluster/flux/dependencies.svg \
-          --write-overview-svg cluster/flux/kustomizations.svg \
+        if [ ! -x .venv/bin/python ]; then
+          python3 -m venv .venv
+        fi
+        .venv/bin/python -m pip install -r hack/requirements.txt
+    status:
+      - .venv/bin/python -c 'from importlib.metadata import version; assert version("PyYAML") == "6.0.3"'
+    silent: true
+  check-flux-deps:
+    desc: Validate Flux dependsOn and regenerate Mermaid dependency diagrams
+    deps: [python-env]
+    cmds:
+      - |
+        .venv/bin/python ./hack/check_flux_dependencies.py --check \
+          --write-overview README.md \
           --write-readme cluster/flux/DEPENDENCIES.md
     silent: true
   list-hr-namespaces:
