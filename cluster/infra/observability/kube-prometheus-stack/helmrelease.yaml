@@ -76,10 +76,6 @@ spec:
             webhook_configs:
               - send_resolved: true
                 url: https://echo.tools.${BASE_DOMAIN}/ping/prometheus-watchdog
-          - name: heartbeats
-            webhook_configs:
-              - send_resolved: true
-                url: https://heartbeats.tools.${BASE_DOMAIN}/api/heartbeat/watchdog-prometheus
           - name: slack
             slack_configs:
               - channel: "#alertmanager"
@@ -118,12 +114,6 @@ spec:
               group_wait: 0s # no wait
               group_interval: 10s
               continue: true
-            - receiver: heartbeats
-              matchers:
-                - alertname = Watchdog
-              repeat_interval: 15m
-              group_wait: 0s # no wait
-              group_interval: 10s
             - receiver: blackhole
               matchers:
                 - alertname = InfoInhibitor
@@ -549,11 +539,6 @@ spec:
               - targets:
                   - vpn.srv.${BASE_DOMAIN}:9633
                   - tools.srv.${BASE_DOMAIN}:9633
-          - job_name: heartbeats
-            scrape_interval: 60s
-            static_configs:
-              - targets:
-                  - heartbeats.tools.${BASE_DOMAIN}
           - job_name: echo-k8s
             scrape_interval: 60s
             metrics_path: /metrics
