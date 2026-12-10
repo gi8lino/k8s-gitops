@@ -1,14 +1,17 @@
 # kube-prometheus-stack
 
-## slack notification
+## Alertmanager
 
-### slack app
+Configure the Slack incoming webhook in the encrypted Helm values. To test routing, forward the Alertmanager Service and submit a test alert from another terminal:
 
-[create a slack app](https://api.slack.com/apps/) in Slack, `right click` on channel to post from Alertmanager click on `details` click on `integration` click on `Add app` add your `slack app` goto https://api.slack.com/apps click on your `App` Under `Features` click on `Incoming Webhooks` Click on `Add New Webhook to Workspace` and select desired `channel` Copy your `Webhook URL` test alert:
+```sh
+kubectl -n observability port-forward svc/kube-prometheus-stack-alertmanager 9093:9093
+```
 
-```bash
-kubectl exec -ti -n observability alertmanager-kube-prometheus-stack-alertmanager-0 -- \
-wget --post-data='[{"labels":{"alertname":"TestAlert1"}}]' localhost:9093/api/v1/alerts
+```sh
+curl -fsS -H 'Content-Type: application/json' \
+  -d '[{"labels":{"alertname":"TestAlert","severity":"warning","job":"test"}}]' \
+  http://localhost:9093/api/v2/alerts
 ```
 
 ## node exporter textfile collector scripts

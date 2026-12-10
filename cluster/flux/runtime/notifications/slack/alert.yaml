@@ -51,6 +51,9 @@ spec:
       namespace: flux-system
       name: "*"
     - kind: HelmRelease
+      namespace: garage-backup
+      name: "*"
+    - kind: HelmRelease
       namespace: gitlab
       name: "*"
     - kind: HelmRelease
@@ -60,13 +63,19 @@ spec:
       namespace: kube-system
       name: "*"
     - kind: HelmRelease
-      namespace: observability
-      name: "*"
-    - kind: HelmRelease
       namespace: network
       name: "*"
     - kind: HelmRelease
+      namespace: nextcloud
+      name: "*"
+    - kind: HelmRelease
+      namespace: observability
+      name: "*"
+    - kind: HelmRelease
       namespace: reloader
+      name: "*"
+    - kind: HelmRelease
+      namespace: renovate
       name: "*"
     - kind: HelmRelease
       namespace: storage-system

@@ -1,12 +1,10 @@
-# GnuPG and SOPS
+# GPG and SOPS
 
-:round_pushpin: Using SOPS with GnuPG allows to encrypt and decrypt secrets.
-
-Create a GPG Key for Flux:
+## Create a Flux key
 
 ```sh
 export GPG_TTY=$(tty)
-export FLUX_KEY_NAME="k3s"
+export FLUX_KEY_NAME=k3s
 
 gpg --batch --full-generate-key <<EOF
 %no-protection
@@ -17,39 +15,17 @@ Subkey-Length: 4096
 Expire-Date: 0
 Name-Real: ${FLUX_KEY_NAME}
 EOF
+
+gpg --list-secret-keys --with-fingerprint "$FLUX_KEY_NAME"
 ```
 
-Show the just created Flux GPG Key:
+Set `FLUX_KEY_FP` to the displayed fingerprint. Update `.sops.yaml` with that fingerprint, export the private key to a secure backup, and [install it in Flux](flux.md).
+
+## Edit secrets
 
 ```sh
-gpg --list-secret-keys "${FLUX_KEY_NAME}"
-# pub   rsa4096 2021-03-11 [SC]
-#       AB675CE4CC64251G3S9AE1DAA88ARRTY2C009E2D
-# uid           [ultimate] Home cluster (Flux) <k8s-at-home@gmail.com>
-# sub   rsa4096 2021-03-11 [E]
+sops cluster/flux/vars/cluster-secrets.yaml
+sops --encrypt --in-place path/to/secret.yaml
 ```
 
-Export the fingerprint of the just created Flux GPG Key to the variable `FLUX_KEY_FP`:
-
-```sh
-export FLUX_KEY_FP=$(gpg --list-secret-keys "${FLUX_KEY_NAME}" | sed -n '/sec/{n;s/^\s*\s//;p;}')
-```
-
-Check if the exported fingerprint was extracted correctly:
-
-```sh
-echo ${FLUX_KEY_FP}
-# AB675CE4CC64251G3S9AE1DAA88ARRTY2C009E2D
-```
-
-Create/update `.sops.yaml`:
-
-```bash
-cat << EOF > .sops.yaml
----
-creation_rules:
-  - encrypted_regex: ^(data|stringData|customRequestHeaders)$
-    pgp: ${FLUX_KEY_FP}
-
-EOF
-```
+Commit encrypted files only. Never commit the private key or decrypted secrets.

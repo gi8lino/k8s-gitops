@@ -1,12 +1,11 @@
 ---
 site_name: k8s-gitops
 site_url: https://gi8lino.github.io/k8s-gitops/
-source_dir: docs/content
-output_dir: docs/site
+source_dir: content
+output_dir: site
 language: en
 nav:
   - Home: index.md
-  - Architecture: architecture.md
   - Getting started:
       - Initial deployment: flux.md
       - GnuPG and SOPS: gpg.md
@@ -21,9 +20,6 @@ nav:
       - External integrations: dependencies/external.md
       - HelmReleases: dependencies/helm.md
   - Maintenance: maintenance.md
-  - Migration history:
-      - Flux layout: flux-layout.md
-      - Namespaces: flux-namespaces.md
 
 external_links:
   - label: GitHub

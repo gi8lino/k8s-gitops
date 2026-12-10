@@ -1,312 +1,240 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "packageRules": [
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  packageRules: [
     {
-      "description": "App scope: whoami",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/debug/whoami/**"],
-      "semanticCommitScope": "whoami"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/debug/whoami/**"],
+      semanticCommitScope: "whoami",
     },
     {
-      "description": "App scope: echo",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/echo/echo/**"],
-      "semanticCommitScope": "echo"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/echo/echo/**", "cluster/apps/echo/postgres/**"],
+      semanticCommitScope: "echo",
     },
     {
-      "description": "App scope: filebrowser",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/filebrowser/**"],
-      "semanticCommitScope": "filebrowser"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/filebrowser/**"],
+      semanticCommitScope: "filebrowser",
     },
     {
-      "description": "App scope: gitlab",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/gitlab/gitlab-runner/**"],
-      "semanticCommitScope": "gitlab"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/gitlab/garage/**", "cluster/apps/gitlab/gitlab-runner/**", "cluster/apps/gitlab/gitlab/**", "cluster/apps/gitlab/postgres/**", "cluster/apps/gitlab/valkey/**"],
+      semanticCommitScope: "gitlab",
     },
     {
-      "description": "App scope: gitlab",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/gitlab/gitlab/**"],
-      "semanticCommitScope": "gitlab"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/healthchecks/**"],
+      semanticCommitScope: "healthchecks",
     },
     {
-      "description": "App scope: gitlab",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/gitlab/valkey/**"],
-      "semanticCommitScope": "gitlab"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/kumbuka/html2pdf/**"],
+      semanticCommitScope: "html2pdf",
     },
     {
-      "description": "App scope: healthchecks",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/healthchecks/**"],
-      "semanticCommitScope": "healthchecks"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/kumbuka/kumbuka/**", "cluster/apps/kumbuka/postgres/**"],
+      semanticCommitScope: "kumbuka",
     },
     {
-      "description": "App scope: html2pdf",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/kumbuka/html2pdf/**"],
-      "semanticCommitScope": "html2pdf"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/kumbuka/mailbridge/**"],
+      semanticCommitScope: "mailbridge",
     },
     {
-      "description": "App scope: kumbuka",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/kumbuka/kumbuka/**"],
-      "semanticCommitScope": "kumbuka"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/media/metube/**"],
+      semanticCommitScope: "metube",
     },
     {
-      "description": "App scope: mailbridge",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/kumbuka/mailbridge/**"],
-      "semanticCommitScope": "mailbridge"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/media/plex/**"],
+      semanticCommitScope: "plex",
     },
     {
-      "description": "App scope: metube",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/media/metube/**"],
-      "semanticCommitScope": "metube"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/media/prowlarr/**"],
+      semanticCommitScope: "prowlarr",
     },
     {
-      "description": "App scope: plex",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/media/plex/**"],
-      "semanticCommitScope": "plex"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/media/radarr/**"],
+      semanticCommitScope: "radarr",
     },
     {
-      "description": "App scope: prowlarr",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/media/prowlarr/**"],
-      "semanticCommitScope": "prowlarr"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/media/sabnzbd/**"],
+      semanticCommitScope: "sabnzbd",
     },
     {
-      "description": "App scope: radarr",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/media/radarr/**"],
-      "semanticCommitScope": "radarr"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/media/screendeck/**"],
+      semanticCommitScope: "screendeck",
     },
     {
-      "description": "App scope: sabnzbd",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/media/sabnzbd/**"],
-      "semanticCommitScope": "sabnzbd"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/media/sonarr/**"],
+      semanticCommitScope: "sonarr",
     },
     {
-      "description": "App scope: screendeck",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/media/screendeck/**"],
-      "semanticCommitScope": "screendeck"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/media/tautulli/**"],
+      semanticCommitScope: "tautulli",
     },
     {
-      "description": "App scope: sonarr",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/media/sonarr/**"],
-      "semanticCommitScope": "sonarr"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/motus/motus/**", "cluster/apps/motus/postgres/**"],
+      semanticCommitScope: "motus",
     },
     {
-      "description": "App scope: tautulli",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/media/tautulli/**"],
-      "semanticCommitScope": "tautulli"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/apps/nextcloud/nextcloud/**", "cluster/apps/nextcloud/postgres/**", "cluster/apps/nextcloud/valkey/**"],
+      semanticCommitScope: "nextcloud",
     },
     {
-      "description": "App scope: motus",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/motus/motus/**"],
-      "semanticCommitScope": "motus"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/cert-manager/controller/**"],
+      semanticCommitScope: "cert-manager",
     },
     {
-      "description": "App scope: nextcloud",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/nextcloud/nextcloud/**"],
-      "semanticCommitScope": "nextcloud"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/cilium/**"],
+      semanticCommitScope: "cilium",
     },
     {
-      "description": "App scope: nextcloud",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/apps/nextcloud/valkey/**"],
-      "semanticCommitScope": "nextcloud"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/cloudflare-operator/controller/**"],
+      semanticCommitScope: "cloudflare-operator",
     },
     {
-      "description": "App scope: cert-manager",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/cert-manager/controller/**"],
-      "semanticCommitScope": "cert-manager"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/cnpg-system/cnpg-operator/**"],
+      semanticCommitScope: "cloudnative-pg",
     },
     {
-      "description": "App scope: cilium",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/cilium/**"],
-      "semanticCommitScope": "cilium"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/cnpg-system/cnpg-plugin-barman-cloud/**"],
+      semanticCommitScope: "cnpg-plugin-barman-cloud",
     },
     {
-      "description": "App scope: cloudflare-operator",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/cloudflare-operator/controller/**"],
-      "semanticCommitScope": "cloudflare-operator"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/kube-system/coredns/**"],
+      semanticCommitScope: "coredns",
     },
     {
-      "description": "App scope: cloudnative-pg",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/cnpg-system/cnpg-operator/**"],
-      "semanticCommitScope": "cloudnative-pg"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/kube-system/intel-gpu-plugin/**"],
+      semanticCommitScope: "intel-gpu-plugin",
     },
     {
-      "description": "App scope: cnpg-plugin-barman-cloud",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/cnpg-system/cnpg-plugin-barman-cloud/**"],
-      "semanticCommitScope": "cnpg-plugin-barman-cloud"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/kube-system/metrics-server/**"],
+      semanticCommitScope: "metrics-server",
     },
     {
-      "description": "App scope: coredns",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/kube-system/coredns/**"],
-      "semanticCommitScope": "coredns"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/network/envoy-gateway/controller/**"],
+      semanticCommitScope: "envoy-gateway",
     },
     {
-      "description": "App scope: intel-gpu-plugin",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/kube-system/intel-gpu-plugin/**"],
-      "semanticCommitScope": "intel-gpu-plugin"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/reloader/**"],
+      semanticCommitScope: "reloader",
     },
     {
-      "description": "App scope: metrics-server",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/kube-system/metrics-server/**"],
-      "semanticCommitScope": "metrics-server"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/storage/local-path-provisioner/hdd/**"],
+      semanticCommitScope: "hdd",
     },
     {
-      "description": "App scope: envoy-gateway",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/network/envoy-gateway/controller/**"],
-      "semanticCommitScope": "envoy-gateway"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/storage/local-path-provisioner/nvme/**"],
+      semanticCommitScope: "nvme",
     },
     {
-      "description": "App scope: reloader",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/reloader/**"],
-      "semanticCommitScope": "reloader"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/storage/local-path-provisioner/ssd/**"],
+      semanticCommitScope: "ssd",
     },
     {
-      "description": "App scope: hdd",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/storage/local-path-provisioner/hdd/**"],
-      "semanticCommitScope": "hdd"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/infra/storage/nfs-subdir-external-provisioner/backup/**"],
+      semanticCommitScope: "backup",
     },
     {
-      "description": "App scope: nvme",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/storage/local-path-provisioner/nvme/**"],
-      "semanticCommitScope": "nvme"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/backup/k8up/**"],
+      semanticCommitScope: "k8up",
     },
     {
-      "description": "App scope: ssd",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/storage/local-path-provisioner/ssd/**"],
-      "semanticCommitScope": "ssd"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/garage/garage-backup/**"],
+      semanticCommitScope: "garage-backup",
     },
     {
-      "description": "App scope: backup",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/infra/storage/nfs-subdir-external-provisioner/backup/**"],
-      "semanticCommitScope": "backup"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/garage/garage-bootstrap/**"],
+      semanticCommitScope: "garage-bootstrap",
     },
     {
-      "description": "App scope: k8up",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/backup/k8up/**"],
-      "semanticCommitScope": "k8up"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/garage/garage-webui/**"],
+      semanticCommitScope: "garage-webui",
     },
     {
-      "description": "App scope: garage-backup",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/garage/garage-backup/**"],
-      "semanticCommitScope": "garage-backup"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/keycloak/keycloak/**", "cluster/platform/keycloak/postgres/**"],
+      semanticCommitScope: "keycloak",
     },
     {
-      "description": "App scope: garage-bootstrap",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/garage/garage-bootstrap/**"],
-      "semanticCommitScope": "garage-bootstrap"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/keycloak/warden-webui/**"],
+      semanticCommitScope: "keycloak-warden-webui",
     },
     {
-      "description": "App scope: garage-webui",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/garage/garage-webui/**"],
-      "semanticCommitScope": "garage-webui"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/keycloak/warden/**"],
+      semanticCommitScope: "keycloak-warden",
     },
     {
-      "description": "App scope: keycloak",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/keycloak/keycloak/**"],
-      "semanticCommitScope": "keycloak"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/observability/dozzle/**"],
+      semanticCommitScope: "dozzle",
     },
     {
-      "description": "App scope: keycloak-warden-webui",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/keycloak/warden-webui/**"],
-      "semanticCommitScope": "keycloak-warden-webui"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/observability/kthxbye/**"],
+      semanticCommitScope: "kthxbye",
     },
     {
-      "description": "App scope: keycloak-warden",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/keycloak/warden/**"],
-      "semanticCommitScope": "keycloak-warden"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/observability/kube-ephemeral-container-exporter/**"],
+      semanticCommitScope: "kube-ephemeral-container-exporter",
     },
     {
-      "description": "App scope: dozzle",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/observability/dozzle/**"],
-      "semanticCommitScope": "dozzle"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/observability/kube-prometheus-stack/**"],
+      semanticCommitScope: "kube-prometheus-stack",
     },
     {
-      "description": "App scope: kthxbye",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/observability/kthxbye/**"],
-      "semanticCommitScope": "kthxbye"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/observability/prometheus-blackbox-exporter/**"],
+      semanticCommitScope: "prometheus-blackbox-exporter",
     },
     {
-      "description": "App scope: kube-ephemeral-container-exporter",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/observability/kube-ephemeral-container-exporter/**"],
-      "semanticCommitScope": "kube-ephemeral-container-exporter"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/observability/prometheus-pushgateway/**"],
+      semanticCommitScope: "prometheus-pushgateway",
     },
     {
-      "description": "App scope: kube-prometheus-stack",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/observability/kube-prometheus-stack/**"],
-      "semanticCommitScope": "kube-prometheus-stack"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/observability/prometheus-smartctl-exporter/**"],
+      semanticCommitScope: "prometheus-smartctl-exporter",
     },
     {
-      "description": "App scope: prometheus-blackbox-exporter",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/observability/prometheus-blackbox-exporter/**"],
-      "semanticCommitScope": "prometheus-blackbox-exporter"
+      matchDatasources: ["docker"],
+      matchFileNames: ["cluster/platform/renovate/renovate/**", "cluster/platform/renovate/valkey/**"],
+      semanticCommitScope: "renovate",
     },
-    {
-      "description": "App scope: prometheus-pushgateway",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/observability/prometheus-pushgateway/**"],
-      "semanticCommitScope": "prometheus-pushgateway"
-    },
-    {
-      "description": "App scope: prometheus-smartctl-exporter",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/observability/prometheus-smartctl-exporter/**"],
-      "semanticCommitScope": "prometheus-smartctl-exporter"
-    },
-    {
-      "description": "App scope: renovate",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/renovate/renovate/**"],
-      "semanticCommitScope": "renovate"
-    },
-    {
-      "description": "App scope: renovate",
-      "matchDatasources": ["docker"],
-      "matchFileNames": ["cluster/platform/renovate/valkey/**"],
-      "semanticCommitScope": "renovate"
-    }
-
-  ]
+  ],
 }

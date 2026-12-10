@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "cleanup_k8up_jobs.sh"
+SCRIPT = Path(__file__).resolve().parents[1] / "maintenance" / "cleanup_k8up_jobs.sh"
 
 
 class CleanupTests(unittest.TestCase):

@@ -1,37 +1,23 @@
 # Foundation and Flux
 
-Only direct dependencies of this layer are shown. External prerequisites are included for context.
+Arrows point from prerequisite to dependent.
 
 ```mermaid
 flowchart TD
-    n0["flux-system/cloudnative-pg-crds"]:::foundation
-    n1["flux-system/cluster"]:::foundation
-    n2["flux-system/cnpg-plugin-barman-cloud-crds"]:::foundation
-    n3["flux-system/flux-controllers"]:::foundation
-    n4["flux-system/kube-prometheus-stack-crds"]:::foundation
-    n5["flux-system/crds"]:::foundation
-    n6["flux-system/namespaces"]:::foundation
-    n7["flux-system/networkpolicies"]:::foundation
-    n8["flux-system/flux-runtime"]:::foundation
-    n9["flux-system/infra-cilium"]:::infra
-    n10["flux-system/infra-coredns"]:::infra
-    n11["flux-system/infra-envoy-gateway"]:::infra
-    n12["flux-system/infra-gateways"]:::infra
-    n1 --> n5
-    n1 --> n6
-    n10 --> n7
-    n11 --> n7
-    n9 --> n7
-    n12 --> n8
+    n0["cloudnative-pg-crds<br/>cnpg-plugin-barman-cloud-crds<br/>flux-controllers<br/>kube-prometheus-stack-crds"]:::foundation
+    n1["cluster"]:::foundation
+    n2["crds<br/>namespaces"]:::foundation
+    n3["networkpolicies"]:::foundation
+    n4["flux-runtime"]:::foundation
+    n5["infra-cilium"]:::infra
+    n6["infra-coredns"]:::infra
+    n7["infra-envoy-gateway"]:::infra
+    n8["infra-gateways"]:::infra
+    n1 --> n2
+    n5 --> n3
+    n6 --> n3
+    n7 --> n3
+    n8 --> n4
     classDef foundation fill:#e2e8f0,stroke:#64748b,color:#172033
     classDef infra fill:#dbeafe,stroke:#2563eb,color:#172033
 ```
-
-### Direct edges
-
-- `flux-system/crds` -> `flux-system/cluster`
-- `flux-system/flux-runtime` -> `flux-system/infra-gateways`
-- `flux-system/namespaces` -> `flux-system/cluster`
-- `flux-system/networkpolicies` -> `flux-system/infra-cilium`
-- `flux-system/networkpolicies` -> `flux-system/infra-coredns`
-- `flux-system/networkpolicies` -> `flux-system/infra-envoy-gateway`

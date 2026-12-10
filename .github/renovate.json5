@@ -29,16 +29,16 @@
   },
   "helm-values": {
     managerFilePatterns: [
-      "/cluster/apps/.+/helmrelease\\.ya?ml$/",
-      "/cluster/infra/.+/helmrelease\\.ya?ml$/",
-      "/cluster/platform/.+/helmrelease\\.ya?ml$/",
+      "/cluster/apps/.+/(helmrelease|helmchart)\\.ya?ml$/",
+      "/cluster/infra/.+/(helmrelease|helmchart)\\.ya?ml$/",
+      "/cluster/platform/.+/(helmrelease|helmchart)\\.ya?ml$/",
     ],
   },
   flux: {
     managerFilePatterns: [
-      "/cluster/apps/.+/helmrelease\\.ya?ml$/",
-      "/cluster/infra/.+/helmrelease\\.ya?ml$/",
-      "/cluster/platform/.+/helmrelease\\.ya?ml$/",
+      "/cluster/apps/.+/(helmrelease|helmchart)\\.ya?ml$/",
+      "/cluster/infra/.+/(helmrelease|helmchart)\\.ya?ml$/",
+      "/cluster/platform/.+/(helmrelease|helmchart)\\.ya?ml$/",
       "/cluster/flux/repositories/helm/.*\\.ya?ml$/",
       "/cluster/flux/repositories/oci/.*\\.ya?ml$/",
       "/cluster/flux/repositories/git/.*\\.ya?ml$/",
@@ -61,16 +61,15 @@
       description: "dependencies for sync-cloudflare-nets",
       customType: "regex",
       managerFilePatterns: [
-        "/.github/workflows/sync-cloudflare-nets\\.ya?ml$/",
+        "/^\\.github/workflows/sync-cloudflare-nets\\.ya?ml$/",
       ],
-      matchStrings: ["depName=(?<depName>\\S+)\\s.*/(?<currentValue>[^/]+?)/"],
+      matchStrings: ["depName=(?<depName>\\S+)\\s+[^\\r\\n]*https://github\\.com/[^\\s]+/releases/download/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)/"],
       datasourceTemplate: "github-releases",
     },
     {
       description: "Process CRD dependencies",
       customType: "regex",
       managerFilePatterns: [
-        "/^cluster\\/flux\\/bootstrap\\/crds\\/.+\\.ya?ml$/",
         "/^cluster\\/(infra|platform)\\/.+\\/crds\\/.+\\.ya?ml$/",
       ],
       matchStrings: [
@@ -116,7 +115,7 @@
         "/^\\.github\\/workflows\\/docs\\.yaml$/"
       ],
       "matchStrings": [
-        "KUMBUKA_VERSION:\\s*[\"\\']?(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+        "KUMBUKA_VERSION:\\s*[\"']?(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
       ],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "kumbuka-me/cli",
@@ -124,16 +123,16 @@
     },
     {
       "customType": "regex",
-      "description": "Kumbuka Mermaid plugin",
+      "description": "Kumbuka plugins",
       "managerFilePatterns": [
-        "/^\\.kumbukaplugins$/"
+        "/^docs/\\.kumbukaplugins$/"
       ],
       "matchStrings": [
-        "id\\s*=\\s*\"me\\.kumbuka\\.mermaid\"\\s+repository\\s*=\\s*\"kumbuka-me/plugins\"\\s+tag_prefix\\s*=\\s*\"mermaid/v\"\\s+asset\\s*=\\s*\"mermaid\"\\s+version\\s*=\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+        "repository\\s*=\\s*\"kumbuka-me/plugins\"\\s+tag_prefix\\s*=\\s*\"(?<depName>[a-z0-9-]+)/v\"\\s+asset\\s*=\\s*\"[a-z0-9-]+\"\\s+version\\s*=\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
       ],
       "datasourceTemplate": "github-releases",
-      "depNameTemplate": "kumbuka-me/plugins",
-      "extractVersionTemplate": "^mermaid/v(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "packageNameTemplate": "kumbuka-me/plugins",
+      "extractVersionTemplate": "^{{{depName}}}/v(?<version>\\d+\\.\\d+\\.\\d+)$",
       "versioningTemplate": "semver"
     },
   ],

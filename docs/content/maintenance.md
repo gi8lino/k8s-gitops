@@ -1,54 +1,47 @@
 # Maintenance
 
-Run commands from the repository root with the intended kubectl context. `task --list` lists the maintained tasks; simple CLI aliases have been removed.
-
-## Validation and documentation
+## Checks
 
 ```sh
-task hack:check-flux-deps
-task hack:check-selectors -- --strict
-task hack:test
-task hack:test-monitoring
-task hack:renovate-app-scopes
-task docs:build
-task docs:serve
+task deps
+task test
+task network -- --strict
+bash hack/monitoring/test_rules.sh
 ```
 
-Python dependencies are installed in `.venv` automatically. Monitoring rule tests require `promtool` and `yq`. The documentation uses `kumbuka-cli` v0.22.1 or a compatible release on PATH. GitHub Pages builds only `docs/`, not the cluster manifests. Set Settings → Pages → Source to GitHub Actions.
-
-## Flux
-
-```sh
-flux get ks -A
-flux get hr -A
-flux get all -A --status-selector ready=false
-flux reconcile ks cluster -n flux-system --with-source
-```
+Monitoring tests require `promtool` and Mike Farah's `yq`. Check your kubectl context before running live commands.
 
 ## GitLab
 
 ```sh
-task gitlab:checks
-task gitlab:backup
-task gitlab:mirror
+for check in gitlab:git:fsck gitlab:git:checksum_projects gitlab:artifacts:check gitlab:ci_secure_files:check gitlab:lfs:check gitlab:uploads:check gitlab:doctor:secrets; do
+  kubectl -n gitlab exec -i deployment/gitlab-toolbox -c toolbox -- gitlab-rake "$check"
+done
+kubectl -n gitlab create job --from=cronjob/gitlab-toolbox-backup manual-backup-$(date +%s)
 ```
 
-Manual registry garbage collection was removed from Task because it requires a deliberate maintenance procedure that prevents concurrent registry writes.
+## Renovate
 
-## Other maintenance
-
-The scripts in `hack/` remain available for explicit use. Avoid running a recursive Kustomization generator across the cluster: aggregate CRD bases and Flux ownership boundaries are intentional. To manually trigger Renovate, first ensure no job is running, then use `kubectl -n renovate create job --from=cronjob/renovate manual-renovate-$(date +%s)`. Do not delete its Valkey pod as part of a normal run.
+Check that no Renovate Job is running before starting another.
 
 ```sh
-pre-commit install
-pre-commit run --all-files
-bash hack/cleanup_k8up_jobs.sh --help
-python3 hack/cleanup_cri_images.py --help
-bash hack/generate_secret_templates.sh --help
-bash hack/list_helmrelease_namespaces.sh
-bash hack/update_slack_helmrelease_alert.sh --help
+kubectl -n renovate create job --from=cronjob/renovate manual-renovate-$(date +%s)
+docker run --rm -v "$PWD:/repo" -w /repo --entrypoint renovate-config-validator renovate/renovate:45.25.3 .github/renovate.json5
 ```
+
+## Node and backup cleanup
+
+```sh
+python3 hack/maintenance/cleanup_cri_images.py --help
+bash hack/maintenance/cleanup_k8up_jobs.sh --help
+```
+
+Image cleanup defaults to a dry run. K8up cleanup deletes Jobs and removes finalizers from terminating backup pods; run it only for stuck Jobs.
 
 ## Watchdog
 
-Alertmanager delivers the firing `Watchdog` alert to both Echo instances through one terminal receiver every 15 minutes. Resolved notifications do not ping the signals, and the Watchdog does not fall through to Slack. Verify that both Echo signals accept POST, have a schedule and grace period larger than the expected notification interval, and show recent pings.
+Alertmanager posts a heartbeat every 15 minutes to `/ping/prometheus-watchdog` on both Echo instances. Both signals must accept POST and allow enough grace for delayed notifications.
+
+## Documentation
+
+Install `kumbuka-cli`, then run `task docs:serve` or `task docs:build`. GitHub Pages uses the `docs/site` build output.

@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "check-policy-selectors.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "network" / "check_policy_selectors.py"
 MODULE_SPEC = importlib.util.spec_from_file_location("check_policy_selectors", SCRIPT)
 checker = importlib.util.module_from_spec(MODULE_SPEC)
 MODULE_SPEC.loader.exec_module(checker)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 monitoring_test_dir="$(mktemp -d)"
 trap 'rm -rf "$monitoring_test_dir"' EXIT
 promtool_bin="${PROMTOOL:-promtool}"

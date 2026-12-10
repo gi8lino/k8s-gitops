@@ -10,17 +10,77 @@ spec:
   eventSeverity: info
   eventSources:
     - kind: Kustomization
-      name: apps
+      name: app-debug
+    - kind: Kustomization
+      name: app-echo
+    - kind: Kustomization
+      name: app-filebrowser
+    - kind: Kustomization
+      name: app-gitlab
+    - kind: Kustomization
+      name: app-healthchecks
+    - kind: Kustomization
+      name: app-kumbuka
+    - kind: Kustomization
+      name: app-media
+    - kind: Kustomization
+      name: app-motus
+    - kind: Kustomization
+      name: app-nextcloud
     - kind: Kustomization
       name: cluster
     - kind: Kustomization
       name: crds
     - kind: Kustomization
+      name: external-snapraid
+    - kind: Kustomization
+      name: external-tools-server
+    - kind: Kustomization
+      name: external-vpn-server
+    - kind: Kustomization
       name: flux-runtime
     - kind: Kustomization
-      name: infra
+      name: infra-barman-cloud
+    - kind: Kustomization
+      name: infra-cert-manager
+    - kind: Kustomization
+      name: infra-certificates
+    - kind: Kustomization
+      name: infra-cilium
+    - kind: Kustomization
+      name: infra-cloudflare-config
+    - kind: Kustomization
+      name: infra-cloudflare-operator
+    - kind: Kustomization
+      name: infra-cnpg
+    - kind: Kustomization
+      name: infra-coredns
+    - kind: Kustomization
+      name: infra-envoy-gateway
+    - kind: Kustomization
+      name: infra-gateways
+    - kind: Kustomization
+      name: infra-intel-gpu-plugin
+    - kind: Kustomization
+      name: infra-metrics-server
+    - kind: Kustomization
+      name: infra-reloader
+    - kind: Kustomization
+      name: infra-storage
+    - kind: Kustomization
+      name: namespaces
     - kind: Kustomization
       name: networkpolicies
+    - kind: Kustomization
+      name: platform-garage
+    - kind: Kustomization
+      name: platform-k8up
+    - kind: Kustomization
+      name: platform-keycloak
+    - kind: Kustomization
+      name: platform-observability
+    - kind: Kustomization
+      name: platform-renovate
   exclusionList:
     - InternalError.*failed to call webhook.*EOF
   suspend: false

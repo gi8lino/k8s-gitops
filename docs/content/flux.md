@@ -1,4 +1,4 @@
-# Initial deployment
+# Bootstrap Flux
 
 1. Install [K3s](https://k3s.io)
 2. Install [cilium](https://docs.cilium.io/en/stable/gettingstarted/k8s-install-default)
@@ -29,7 +29,7 @@ kubectl create secret generic sops-gpg \
     --from-file=sops.asc=/dev/stdin
 ```
 
-6. Update `cluster-secrets.yaml` with your settings
+6. Update `cluster/flux/vars/cluster-secrets.yaml` with SOPS and configure `cluster-settings.yaml`.
 7. Apply `cluster-settings.yaml`
 
 ```bash
@@ -57,31 +57,21 @@ flux build kustomization flux-controllers \
 
 kubectl -n flux-system wait deployment --all \
   --for=condition=Available --timeout=5m
-kubectl apply --server-side --field-manager=kustomize-controller -k cluster/flux
+kubectl apply --server-side --field-manager=kustomize-controller -f cluster/flux/bootstrap/cluster.yaml
 ```
 
-The build applies the same component selection, network policy removal, controller concurrency/API limits, memory limits, in-memory Kustomize storage and Helm OOM settings used during normal OCI reconciliation. This procedure also recovers the controllers if they cannot reconcile their own installation.
+Flux fetches Git, decrypts SOPS secrets and applies the remaining manifests. Reuse the controller build command if the controllers need recovery.
 
 ## Flux controller upgrades
 
 `OCIRepository/flux-manifests` selects the exact Flux tag **and digest**. `Kustomization/flux-controllers` applies that bundle with the local patches in `cluster/flux/bootstrap/flux/flux-controllers.yaml`. It uses `deletionPolicy: Orphan` so deleting the Kustomization does not uninstall Flux and its CRDs.
 
-Renovate's built-in Flux manager scans `cluster/flux/repositories/oci/` and opens PRs updating the tag and digest together. The bundle has an explicit `automerge: false` rule. Review the upstream release notes and render the candidate with the bootstrap build command before merging. The generated upstream `gotk-components.yaml` is downloaded temporarily, never committed to this repo.
+Renovate opens reviewed PRs for the pinned Flux tag and digest. Review release notes and render the candidate with the bootstrap command before merging.
 
-## Moving controller ownership from the old bootstrap
+## Reconcile
 
-For an existing installation, follow the [Flux resource move procedure](https://fluxcd.io/flux/faq/#how-can-i-safely-move-resources-from-one-dir-to-another):
-
-1. Commit `spec.prune: false` for `Kustomization/cluster` and reconcile it. Verify that the live object has pruning disabled before proceeding.
-2. Replace the generated bootstrap manifests with the OCI source and patched `flux-controllers` Kustomization. Reconcile `cluster`, then wait for both the OCI source and `flux-controllers` to be Ready.
-3. Verify that `cluster` no longer inventories the controller resources and that `flux-controllers` owns all of them. Restore `cluster.spec.prune: true` in Git and reconcile again.
-
-Do not combine these steps into one unobserved reconciliation: pruning the old inventory before the new owner adopts it can remove Flux itself.
-
-## Repository layout migration
-
-For the split into independent infra, platform, application and external Kustomizations on an existing cluster, follow the [staged layout migration](flux-layout.md).
-
-## Namespace provisioning
-
-The `namespaces` Kustomization now provisions workload namespaces independently. For an existing installation moving from root-owned namespaces, follow the [namespace ownership migration](flux-namespaces.md). The Flux bootstrap namespace is still created manually as described above.
+```sh
+flux reconcile ks cluster -n flux-system --with-source
+flux get ks -A
+flux get hr -A
+```

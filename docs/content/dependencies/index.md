@@ -1,13 +1,6 @@
 # Dependencies
 
-Generated from Flux manifests by `task hack:check-flux-deps`.
-
-Arrows point from prerequisites to dependents. These graphs show explicit `spec.dependsOn` relationships, not ownership, traffic, or implicit application dependencies. A resource can appear on multiple pages as a prerequisite.
-
-- Kustomizations: 40
-- HelmReleases: 26
-- Kustomization dependencies: 74
-- HelmRelease dependencies: 8
+Arrows point from prerequisite to dependent (`spec.dependsOn`).
 
 ```mermaid
 flowchart TD
@@ -16,7 +9,6 @@ flowchart TD
     crds["CRDs"]
     external["External integrations"]
     flux_runtime["Flux runtime"]
-    independent["Independent Flux / upstream CRD owners"]
     infra["Infrastructure"]
     namespaces["Namespaces"]
     networkpolicies["Cluster network policies"]

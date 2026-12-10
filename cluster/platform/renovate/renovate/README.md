@@ -1,15 +1,5 @@
 # Renovate
 
-## User
+The CronJob uses GitLab autodiscovery and loads credentials and host rules from the encrypted `renovate-config` Secret. GitHub credentials are also needed for release lookups and the GitHub-hosted presets. Grant only the permissions needed to read dependencies and create branches and merge requests in the managed repositories.
 
-### Gitlab
-
-In the User `Preferences` create a `Personal Access Tokens` token with scopes `api` and `read_registry`.
-
-### Github
-
-In the Users `Settings`, goto `Developer Settings` => `Personal access tokens` => `Tokens (classic)` and click on `Generate new token` with scopes `repo:status`, `repo_development` and `public_repo`.
-
-### Docker
-
-Goto `My Account` => `Security` => `New Access Token` and select `Access permissions` `Read, Write, Delete`.
+See [maintenance](../../../../docs/content/maintenance.md#renovate) for manual execution and config validation.

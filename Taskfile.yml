@@ -1,6 +1,43 @@
 ---
 version: "3"
-includes:
-  hack: .taskfiles/hack.yml
-  gitlab: .taskfiles/gitlab.yml
-  docs: .taskfiles/docs.yml
+
+tasks:
+  python-env:
+    internal: true
+    cmds:
+      - |
+        if [ ! -x .venv/bin/python ]; then
+          python3 -m venv .venv
+        fi
+        .venv/bin/python -m pip install -r hack/requirements.txt
+    status:
+      - .venv/bin/python -c 'from importlib.metadata import version; from pathlib import Path; assert Path("hack/requirements.txt").read_text().strip() == "PyYAML==" + version("PyYAML")'
+  deps:
+    desc: Validate Flux dependencies and update Mermaid diagrams
+    deps: [python-env]
+    cmds:
+      - .venv/bin/python hack/flux/check_dependencies.py --write-overview README.md --write-docs docs/content/dependencies
+  test:
+    desc: Run Python tests
+    deps: [python-env]
+    cmds:
+      - .venv/bin/python -m unittest discover -s hack/tests
+      - .venv/bin/python hack/flux/check_dependencies.py
+  network:
+    desc: Check live network policy selectors
+    cmds:
+      - python3 hack/network/check_policy_selectors.py {{.CLI_ARGS}}
+  docs:build:
+    desc: Build documentation
+    deps: [deps]
+    dir: docs
+    cmds:
+      - kumbuka-cli plugins sync
+      - kumbuka-cli build --config site.yaml
+  docs:serve:
+    desc: Preview documentation
+    deps: [deps]
+    dir: docs
+    cmds:
+      - kumbuka-cli plugins sync
+      - kumbuka-cli serve --config site.yaml
