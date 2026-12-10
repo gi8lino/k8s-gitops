@@ -115,6 +115,16 @@
   ],
   packageRules: [
     {
+      description: "Update the pinned Flux controller bundle through reviewed PRs",
+      matchManagers: ["flux"],
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/fluxcd/flux-manifests"],
+      versioning: "semver",
+      pinDigests: true,
+      automerge: false,
+      semanticCommitScope: "flux",
+    },
+    {
       description: "Separate cnpg-cluster releases",
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
       additionalBranchPrefix: "{{packageFileDir}}-",

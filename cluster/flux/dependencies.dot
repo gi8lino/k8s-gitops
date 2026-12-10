@@ -12,6 +12,7 @@ digraph flux_dependencies {
     Kustomization_flux_system_cluster [label="flux-system/cluster", color="#3b82f6"];
     Kustomization_flux_system_cnpg_plugin_barman_cloud_crds [label="flux-system/cnpg-plugin-barman-cloud-crds", color="#3b82f6"];
     Kustomization_flux_system_crds [label="flux-system/crds", color="#3b82f6"];
+    Kustomization_flux_system_flux_controllers [label="flux-system/flux-controllers", color="#3b82f6"];
     Kustomization_flux_system_flux_runtime [label="flux-system/flux-runtime", color="#3b82f6"];
     Kustomization_flux_system_infra [label="flux-system/infra", color="#3b82f6"];
     Kustomization_flux_system_kube_prometheus_stack_crds [label="flux-system/kube-prometheus-stack-crds", color="#3b82f6"];

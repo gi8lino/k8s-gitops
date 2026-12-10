@@ -13,7 +13,7 @@ python3 ./hack/check_flux_dependencies.py --check \
 
 - DOT source: `dependencies.dot`
 
-- Total Flux resources: **35**
+- Total Flux resources: **36**
 - Kustomization dependsOn edges: **5**
 - HelmRelease dependsOn edges: **8**
 

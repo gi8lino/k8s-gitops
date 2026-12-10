@@ -1,0 +1,110 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: flux-controllers
+  namespace: flux-system
+spec:
+  interval: 20m
+  path: ./
+  prune: true
+  deletionPolicy: Orphan
+  wait: true
+  timeout: 5m
+  sourceRef:
+    kind: OCIRepository
+    name: flux-manifests
+  patches:
+    # Retain the existing four-controller installation; the upstream bundle includes optional components.
+    - patch: |
+        $patch: delete
+        apiVersion: v1
+        kind: List
+        metadata:
+          name: unused
+      target:
+        labelSelector: app.kubernetes.io/component in (image-reflector-controller,image-automation-controller,source-watcher)
+    # Preserve the pre-OCI baseline arguments; source-watcher ExternalArtifact support stays disabled.
+    - patch: |
+        apiVersion: apps/v1
+        kind: Deployment
+        metadata:
+          name: not-used
+        spec:
+          template:
+            spec:
+              containers:
+                - name: manager
+                  args:
+                    - --events-addr=http://notification-controller.$(RUNTIME_NAMESPACE).svc.cluster.local./
+                    - --watch-all-namespaces=true
+                    - --log-level=info
+                    - --log-encoding=json
+                    - --enable-leader-election
+      target:
+        kind: Deployment
+        name: (kustomize-controller|helm-controller)
+    - patch: |
+        $patch: delete
+        apiVersion: networking.k8s.io/v1
+        kind: NetworkPolicy
+        metadata:
+          name: not-used
+      target:
+        group: networking.k8s.io
+        kind: NetworkPolicy
+    - patch: |
+        - op: add
+          path: /spec/template/spec/containers/0/args/-
+          value: --concurrent=12
+        - op: add
+          path: /spec/template/spec/containers/0/args/-
+          value: --kube-api-qps=500
+        - op: add
+          path: /spec/template/spec/containers/0/args/-
+          value: --kube-api-burst=1000
+        - op: add
+          path: /spec/template/spec/containers/0/args/-
+          value: --requeue-dependency=5s
+      target:
+        kind: Deployment
+        name: (kustomize-controller|helm-controller|source-controller)
+    - patch: |
+        apiVersion: apps/v1
+        kind: Deployment
+        metadata:
+          name: not-used
+        spec:
+          template:
+            spec:
+              containers:
+                - name: manager
+                  resources:
+                    limits:
+                      memory: 2Gi
+      target:
+        kind: Deployment
+        name: (kustomize-controller|helm-controller|source-controller)
+    - patch: |
+        - op: replace
+          path: /spec/template/spec/volumes/0
+          value:
+            name: temp
+            emptyDir:
+              medium: Memory
+      target:
+        kind: Deployment
+        name: kustomize-controller
+    - patch: |
+        - op: add
+          path: /spec/template/spec/containers/0/args/-
+          value: --feature-gates=OOMWatch=true
+        - op: add
+          path: /spec/template/spec/containers/0/args/-
+          value: --oom-watch-memory-threshold=95
+        - op: add
+          path: /spec/template/spec/containers/0/args/-
+          value: --oom-watch-interval=500ms
+      target:
+        kind: Deployment
+        name: helm-controller
