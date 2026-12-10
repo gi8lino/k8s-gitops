@@ -2,16 +2,16 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: crds
+  name: networkpolicies
   namespace: flux-system
 spec:
   dependsOn:
-    - name: cluster
+    - name: infra-cilium
+    - name: infra-coredns
+    - name: infra-envoy-gateway
   interval: 20m
-  path: ./cluster/crds
-  prune: false
-  deletionPolicy: Orphan
-  wait: true
+  path: ./cluster/flux/networkpolicies
+  prune: true
   sourceRef:
     kind: GitRepository
     name: cluster

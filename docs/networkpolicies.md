@@ -1,6 +1,6 @@
 # Network policy conventions
 
-Cilium policies are stored with their applications or infrastructure under `cluster/apps`, `cluster/infra`, `cluster/platform` and `cluster/external`. Cluster-wide policies live under `cluster/networkpolicies`. Keep permission changes declarative and review both sides of each connection when ingress and egress are restricted.
+Cilium policies are stored with their applications or infrastructure under `cluster/apps`, `cluster/infra`, `cluster/platform` and `cluster/external`. Cluster-wide policies live under `cluster/flux/networkpolicies`. The `networkpolicies` owner reconciles only `deny-all-egress.yaml`; the root `cluster` owner explicitly includes the four Flux controller policies in the same directory. Keep permission changes declarative and review both sides of each connection when ingress and egress are restricted.
 
 ## Choose the destination by responsibility
 

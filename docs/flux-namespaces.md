@@ -1,6 +1,6 @@
 # Namespace ownership migration
 
-Historical one-time migration procedure. Do not repeat on an already migrated cluster. Keep the original inventory snapshots until migration verification is complete.
+Historical one-time migration procedure. Do not repeat on an already migrated cluster. Keep the original inventory snapshots until migration verification is complete. The paths in the historical commands refer to the pre-consolidation layout. In the current tree, the root definition is `cluster/flux/bootstrap/cluster.yaml` and the namespace owner and manifests are in `cluster/flux/bootstrap/namespaces/`.
 
 Complete the earlier [layout migration](flux-layout.md) first. This follow-up moves 22 namespaces out of the root Flux inventory. The new `namespaces` owner has `prune: false` and `deletionPolicy: Orphan`, and each Namespace has the prune-disabled annotation. The root's pruning is disabled temporarily, then restored only after ownership and UID verification.
 

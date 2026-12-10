@@ -52,7 +52,7 @@ flux pull artifact "$FLUX_ARTIFACT" --output "$FLUX_BOOTSTRAP_DIR"
 flux build kustomization flux-controllers \
   --dry-run \
   --path "$FLUX_BOOTSTRAP_DIR" \
-  --kustomization-file cluster/flux/bootstrap/flux-controllers.yaml |
+  --kustomization-file cluster/flux/bootstrap/flux/flux-controllers.yaml |
   kubectl apply --server-side --field-manager=kustomize-controller -f -
 
 kubectl -n flux-system wait deployment --all \
@@ -64,7 +64,7 @@ The build applies the same component selection, network policy removal, controll
 
 ## Flux controller upgrades
 
-`OCIRepository/flux-manifests` selects the exact Flux tag **and digest**. `Kustomization/flux-controllers` applies that bundle with the local patches in `cluster/flux/bootstrap/flux-controllers.yaml`. It uses `deletionPolicy: Orphan` so deleting the Kustomization does not uninstall Flux and its CRDs.
+`OCIRepository/flux-manifests` selects the exact Flux tag **and digest**. `Kustomization/flux-controllers` applies that bundle with the local patches in `cluster/flux/bootstrap/flux/flux-controllers.yaml`. It uses `deletionPolicy: Orphan` so deleting the Kustomization does not uninstall Flux and its CRDs.
 
 Renovate's built-in Flux manager scans `cluster/flux/repositories/oci/` and opens PRs updating the tag and digest together. The bundle has an explicit `automerge: false` rule. Review the upstream release notes and render the candidate with the bootstrap build command before merging. The generated upstream `gotk-components.yaml` is downloaded temporarily, never committed to this repo.
 

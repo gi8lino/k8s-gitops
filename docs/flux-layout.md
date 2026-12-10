@@ -2,7 +2,7 @@
 
 Historical one-time migration procedure. Do not repeat on an already migrated cluster. Keep the original inventory snapshots until migration verification is complete.
 
-The `infra`, `platform`, `apps` and `external` directories describe resource responsibility. They are not blanket readiness gates. Individual Flux owners are declared under `cluster/flux/config/`; aggregate resource kustomizations remain useful for offline builds but are not reconciled by a second owner.
+The `infra`, `platform`, `apps` and `external` directories describe resource responsibility. They are not blanket readiness gates. Individual Flux owners are now declared under `cluster/flux/bootstrap/` and `cluster/flux/networkpolicies/flux.yaml`; aggregate resource kustomizations remain useful for offline builds but are not reconciled by a second owner.
 
 - `infra`: Kubernetes networking, DNS, storage and controllers. The cert-manager, Cloudflare Operator and Envoy Gateway controller releases reconcile before their respective custom resource configurations.
 - `platform`: shared Garage storage and bootstrap, Keycloak identity, K8up backup operator, observability and Renovate.
@@ -15,7 +15,13 @@ All new owners keep SOPS and the existing post-build substitutions, a 20-minute 
 
 See [the dependency graph](dependencies/index.md).
 
+## Current bootstrap layout
+
+The root includes the grouped Flux definitions, but references only `flux.yaml` for namespaces, CRDs and global network policies. Their adjacent `kustomization.yaml` files contain resources managed by the independent owners and never include their own Flux definition. The four Flux controller policies remain root-owned. This layout changes paths only, not resource ownership or dependency edges.
+
 ## Existing cluster: migrate in two separate Git revisions
+
+The commands below describe the original historical layout, before the bootstrap directory was consolidated. Do not run them against the current tree.
 
 **Do not combine the following revisions.** Flux may garbage-collect an old inventory during a directory move or when its Kustomization is deleted. See [Flux's resource move procedure](https://fluxcd.io/flux/faq/#how-can-i-safely-move-resources-from-one-dir-to-another). Ensure the kubectl context is correct, the working tree is clean, backups are current, and the existing cluster and both old owners are healthy. Do not allow other changes to reconcile during this migration.
 

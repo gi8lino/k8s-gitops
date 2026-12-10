@@ -70,7 +70,7 @@
       description: "Process CRD dependencies",
       customType: "regex",
       managerFilePatterns: [
-        "/^cluster\\/crds\\/.+\\.ya?ml$/",
+        "/^cluster\\/flux\\/bootstrap\\/crds\\/.+\\.ya?ml$/",
         "/^cluster\\/(infra|platform)\\/.+\\/crds\\/.+\\.ya?ml$/",
       ],
       matchStrings: [
@@ -91,7 +91,7 @@
         "/cluster/platform/.+/kustomization\\.ya?ml$/",
       ],
       matchStrings: [
-        "https://raw\\.githubusercontent\\.com/(?<depName>[\\w\\-]+/[\\w\\-]+)/(?:v?(?<currentValue>[\\w\\.\\-_]+))/",
+        "https://raw\\.githubusercontent\\.com/(?<depName>[\\w\\-]+/[\\w\\-]+)/(?<currentValue>v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)/",
       ],
       datasourceTemplate: "github-releases",
       versioningTemplate: "semver",

@@ -13,13 +13,13 @@ My K3s homelab, managed by Flux, secured with Cilium and SOPS, and updated by Re
 | Directory | Responsibility |
 | --- | --- |
 | `cluster/flux` | Flux bootstrap, sources, configuration and shared variables |
-| `cluster/namespaces` | Namespace provisioning |
-| `cluster/crds` | Central CRD aggregation |
+| `cluster/flux/bootstrap/namespaces` | Namespace provisioning |
+| `cluster/flux/bootstrap/crds` | Central CRD aggregation |
 | `cluster/infra` | Networking, storage and Kubernetes controllers |
 | `cluster/platform` | Shared identity, backups, storage and observability |
 | `cluster/apps` | Application stacks |
 | `cluster/external` | External integrations |
-| `cluster/networkpolicies` | Cluster-wide Cilium policies |
+| `cluster/flux/networkpolicies` | Cluster-wide and Flux controller Cilium policies |
 | `docs` | Kumbuka documentation |
 | `hack` | Maintenance and validation scripts |
 

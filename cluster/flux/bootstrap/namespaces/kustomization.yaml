@@ -1,0 +1,26 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - cert-manager.yaml
+  - cilium.yaml
+  - cloudflare-operator.yaml
+  - cnpg-system.yaml
+  - debug.yaml
+  - echo.yaml
+  - filebrowser.yaml
+  - garage-backup.yaml
+  - gitlab.yaml
+  - healthchecks.yaml
+  - k8up.yaml
+  - keycloak.yaml
+  - kumbuka.yaml
+  - media.yaml
+  - motus.yaml
+  - network.yaml
+  - nextcloud.yaml
+  - observability.yaml
+  - reloader.yaml
+  - renovate.yaml
+  - storage-system.yaml
+  - syncflaer.yaml
