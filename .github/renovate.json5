@@ -69,7 +69,9 @@
     {
       description: "Process CRD dependencies",
       customType: "regex",
-      managerFilePatterns: ["/cluster/crds/.+\\.ya?ml$/"],
+      managerFilePatterns: [
+        "/cluster/(infra|platform)/.+/crds/.+\\.ya?ml$/",
+      ],
       matchStrings: [
         "registryUrl=(?<registryUrl>\\S+) chart=(?<depName>\\S+)\\s.*\\/k8up-(?<currentValue>[^/]+)\\/",
         "registryUrl=(?<registryUrl>\\S+) chart=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\n.*?v?(?<currentValue>[^-\\s]*)\n",

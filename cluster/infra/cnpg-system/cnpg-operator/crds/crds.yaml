@@ -23,7 +23,8 @@ metadata:
   namespace: flux-system
 spec:
   interval: 20m
-  prune: true
+  prune: false
+  deletionPolicy: Orphan
   sourceRef:
     kind: GitRepository
     name: cloudnative-pg

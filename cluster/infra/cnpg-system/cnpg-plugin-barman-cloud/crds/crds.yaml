@@ -24,6 +24,7 @@ metadata:
 spec:
   interval: 30m
   prune: false
+  deletionPolicy: Orphan
   sourceRef:
     kind: GitRepository
     name: cnpg-plugin-barman-cloud

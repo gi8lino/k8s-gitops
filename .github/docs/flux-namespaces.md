@@ -101,3 +101,20 @@ first disable pruning on `flux-runtime` and reconcile it before moving its
 webhook policy back; leave root and namespace pruning disabled throughout the
 handoff. Verify inventory ownership and UIDs before restoring pruning on either
 root or runtime. Do not delete namespaces or force resource replacement.
+
+## Combined layout and namespace migration
+
+If the old `apps` and `infra` owners were retired in the same migration,
+use the original snapshots and verify both transfers before restoring root
+pruning. Do not remove inventory entries manually from the before snapshots.
+
+```bash
+kubectl -n flux-system get ks -o json > /tmp/gitops-flux-after.json
+python3 hack/check_flux_migration.py /tmp/gitops-flux-before.json /tmp/gitops-flux-after.json
+python3 hack/check_namespace_migration.py --combined-layout \
+  /tmp/gitops-ns-before-ks.json /tmp/gitops-ns-before-ns.json
+```
+
+All owners must be Ready at the same root revision. If a new Git revision
+arrives during reconciliation, wait for the root and all its dependent owners
+to converge and take a fresh snapshot. Do not weaken the revision check.

@@ -9,7 +9,8 @@ spec:
     - name: cluster
   interval: 20m
   path: ./cluster/crds
-  prune: true
+  prune: false
+  deletionPolicy: Orphan
   wait: true
   sourceRef:
     kind: GitRepository

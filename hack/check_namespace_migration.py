@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 NAMESPACE_DIR = Path(__file__).resolve().parents[1] / "cluster/namespaces"
+RETIRED_OWNERS = ("apps", "infra")
 WEBHOOK_ID = "network_envoy-gateway-egress-flux-webhook-receiver_cilium.io_CiliumNetworkPolicy"
 
 
@@ -35,7 +36,7 @@ def ready(item, revision):
                     for c in status.get("conditions", [])))
 
 
-def verify(names, before_ks, before_ns, after_ks, after_ns, policy):
+def verify(names, before_ks, before_ns, after_ks, after_ns, policy, combined_layout=False):
     """Check both inventories, live ownership labels and unchanged namespace UIDs."""
     errors = []
     root_before = before_ks.get("cluster", {})
@@ -58,8 +59,21 @@ def verify(names, before_ks, before_ns, after_ks, after_ns, policy):
         errors.append("Namespace inventory differs from the expected manifest set")
     if WEBHOOK_ID not in inventory(runtime):
         errors.append("Webhook network policy is missing from flux-runtime inventory")
-    if not (inventory(root_before) - moved) <= inventory(root):
-        errors.append("An unrelated resource disappeared from root inventory")
+    retired = set()
+    if combined_layout:
+        for name in RETIRED_OWNERS:
+            old = before_ks.get(name, {})
+            spec = old.get("spec", {})
+            resource_id = f"flux-system_{name}_kustomize.toolkit.fluxcd.io_Kustomization"
+            if resource_id not in inventory(root_before) or spec.get("prune") is not False or spec.get("deletionPolicy") != "Orphan":
+                errors.append(f"{name}: missing old owner or unsafe old deletion settings")
+            elif name in after_ks or resource_id in inventory(root):
+                errors.append(f"{name}: retired owner still present")
+            else:
+                retired.add(resource_id)
+    missing = inventory(root_before) - moved - retired - inventory(root)
+    if missing:
+        errors.append(f"Unrelated resources disappeared from root inventory: {sorted(missing)}")
     for name, item in after_ks.items():
         allowed = expected if name == "namespaces" else {WEBHOOK_ID} if name == "flux-runtime" else set()
         overlap = inventory(item) & (moved - allowed)
@@ -90,6 +104,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before_kustomizations", type=Path)
     parser.add_argument("before_namespaces", type=Path)
+    parser.add_argument("--combined-layout", action="store_true",
+                        help="Also verify retirement of the old apps and infra owners")
     args = parser.parse_args()
     try:
         names = {p.stem for p in NAMESPACE_DIR.glob("*/*.yaml") if p.name != "kustomization.yaml"}
@@ -99,7 +115,8 @@ def main():
                         index(json.loads(args.before_namespaces.read_text())),
                         index(live("-n", "flux-system", "get", "kustomizations.kustomize.toolkit.fluxcd.io")),
                         index(live("get", "namespaces")),
-                        live("-n", "network", "get", "ciliumnetworkpolicy", "envoy-gateway-egress-flux-webhook-receiver"))
+                        live("-n", "network", "get", "ciliumnetworkpolicy", "envoy-gateway-egress-flux-webhook-receiver"),
+                        combined_layout=args.combined_layout)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

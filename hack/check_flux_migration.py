@@ -90,7 +90,11 @@ def compare(before, after):
             errors.append(f"Missing new owner: {name}")
             continue
         if not ready(item) or item.get("status", {}).get("lastAppliedRevision") != revision:
-            errors.append(f"New owner not Ready at root revision: {name}")
+            status = item.get("status", {})
+            errors.append(f"New owner not Ready at root revision: {name} "
+                          f"(applied={status.get('lastAppliedRevision')}, expected={revision}, "
+                          f"generation={item['metadata']['generation']}, "
+                          f"observed={status.get('observedGeneration')}, ready={ready(item)})")
         new.update(inventory(item))
     for resource, count in old.items():
         if count != 1:
