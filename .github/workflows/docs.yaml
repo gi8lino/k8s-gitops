@@ -20,7 +20,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      KUMBUKA_VERSION: v0.22.1
+      KUMBUKA_VERSION: v0.22.2
     steps:
       - uses: actions/checkout@v6
         with:
