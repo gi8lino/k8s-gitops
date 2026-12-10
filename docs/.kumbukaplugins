@@ -1,0 +1,36 @@
+format = 1
+
+[[plugin]]
+id = "me.kumbuka.simple-icons"
+repository = "kumbuka-me/plugins"
+tag_prefix = "simple-icons/v"
+asset = "simple-icons"
+version = "1.1.2"
+
+[[plugin]]
+id = "me.kumbuka.tables"
+repository = "kumbuka-me/plugins"
+tag_prefix = "tables/v"
+asset = "tables"
+version = "1.2.3"
+
+[[plugin]]
+id = "me.kumbuka.openapi"
+repository = "kumbuka-me/plugins"
+tag_prefix = "openapi/v"
+asset = "openapi"
+version = "0.1.2"
+
+[[plugin]]
+id = "me.kumbuka.syntax-highlighting"
+repository = "kumbuka-me/plugins"
+tag_prefix = "syntax-highlighting/v"
+asset = "syntax-highlighting"
+version = "1.6.0"
+
+[[plugin]]
+id = "me.kumbuka.mermaid"
+repository = "kumbuka-me/plugins"
+tag_prefix = "mermaid/v"
+asset = "mermaid"
+version = "1.11.1"

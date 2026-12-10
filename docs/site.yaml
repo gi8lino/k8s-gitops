@@ -1,8 +1,8 @@
 ---
 site_name: k8s-gitops
 site_url: https://gi8lino.github.io/k8s-gitops/
-source_dir: docs
-output_dir: site
+source_dir: docs/content
+output_dir: docs/site
 language: en
 nav:
   - Home: index.md
@@ -24,6 +24,7 @@ nav:
   - Migration history:
       - Flux layout: flux-layout.md
       - Namespaces: flux-namespaces.md
+
 external_links:
   - label: GitHub
     url: https://github.com/gi8lino/k8s-gitops
