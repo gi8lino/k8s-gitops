@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-    - name: infra
+    - name: infra-gateways
   interval: 20m
   path: ./cluster/flux/runtime
   prune: true

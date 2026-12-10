@@ -1,7 +1,7 @@
 # Network policy conventions
 
 Cilium policies are stored with their applications or infrastructure under
-`cluster/apps` and `cluster/infra`. Cluster-wide policies live under
+`cluster/apps`, `cluster/infra`, `cluster/platform` and `cluster/external`. Cluster-wide policies live under
 `cluster/networkpolicies`. Keep permission changes declarative and review both
 sides of each connection when ingress and egress are restricted.
 

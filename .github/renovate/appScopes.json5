@@ -40,7 +40,7 @@
     {
       "description": "App scope: keycloak",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/apps/keycloak/keycloak/**"],
+      "matchPaths": ["cluster/platform/keycloak/keycloak/**"],
       "semanticCommitScope": "keycloak"
     },
     {
@@ -82,7 +82,7 @@
     {
       "description": "App scope: minio",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/apps/minio/**"],
+      "matchPaths": ["cluster/external/minio/**"],
       "semanticCommitScope": "minio"
     },
     {
@@ -106,13 +106,13 @@
     {
       "description": "App scope: renovate",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/apps/renovate/renovate/**"],
+      "matchPaths": ["cluster/platform/renovate/renovate/**"],
       "semanticCommitScope": "renovate"
     },
     {
       "description": "App scope: renovate",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/apps/renovate/valkey/**"],
+      "matchPaths": ["cluster/platform/renovate/valkey/**"],
       "semanticCommitScope": "renovate"
     },
     {
@@ -154,7 +154,7 @@
     {
       "description": "App scope: k8up",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/infra/k8up/**"],
+      "matchPaths": ["cluster/platform/backup/k8up/**"],
       "semanticCommitScope": "k8up"
     },
     {
@@ -184,43 +184,43 @@
     {
       "description": "App scope: dozzle",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/infra/observability/dozzle/**"],
+      "matchPaths": ["cluster/platform/observability/dozzle/**"],
       "semanticCommitScope": "dozzle"
     },
     {
       "description": "App scope: kthxbye",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/infra/observability/kthxbye/**"],
+      "matchPaths": ["cluster/platform/observability/kthxbye/**"],
       "semanticCommitScope": "kthxbye"
     },
     {
       "description": "App scope: kube-ephemeral-container-exporter",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/infra/observability/kube-ephemeral-container-exporter/**"],
+      "matchPaths": ["cluster/platform/observability/kube-ephemeral-container-exporter/**"],
       "semanticCommitScope": "kube-ephemeral-container-exporter"
     },
     {
       "description": "App scope: kube-prometheus-stack",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/infra/observability/kube-prometheus-stack/**"],
+      "matchPaths": ["cluster/platform/observability/kube-prometheus-stack/**"],
       "semanticCommitScope": "kube-prometheus-stack"
     },
     {
       "description": "App scope: prometheus-blackbox-exporter",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/infra/observability/prometheus-blackbox-exporter/**"],
+      "matchPaths": ["cluster/platform/observability/prometheus-blackbox-exporter/**"],
       "semanticCommitScope": "prometheus-blackbox-exporter"
     },
     {
       "description": "App scope: prometheus-pushgateway",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/infra/observability/prometheus-pushgateway/**"],
+      "matchPaths": ["cluster/platform/observability/prometheus-pushgateway/**"],
       "semanticCommitScope": "prometheus-pushgateway"
     },
     {
       "description": "App scope: prometheus-smartctl-exporter",
       "matchDatasources": ["docker"],
-      "matchPaths": ["cluster/infra/observability/prometheus-smartctl-exporter/**"],
+      "matchPaths": ["cluster/platform/observability/prometheus-smartctl-exporter/**"],
       "semanticCommitScope": "prometheus-smartctl-exporter"
     },
     {

@@ -1,0 +1,30 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: app-nextcloud
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: infra-gateways
+    - name: infra-storage
+    - name: infra-barman-cloud
+    - name: platform-garage
+  interval: 20m
+  path: ./cluster/apps/nextcloud
+  prune: true
+  timeout: 10m
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: cluster
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: cluster-secrets
+      - kind: ConfigMap
+        name: cluster-settings
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-gpg

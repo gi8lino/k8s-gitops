@@ -7,6 +7,7 @@ repo_root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 search_roots=(
   "$repo_root/cluster/apps"
   "$repo_root/cluster/infra"
+  "$repo_root/cluster/platform"
 )
 output_file="${1:-$repo_root/.github/renovate/appScopes.json5}"
 
@@ -25,7 +26,7 @@ extract_scope() {
   value=$(awk -F: '/app.kubernetes.io\/name:/ {print $2; exit}' "$file" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//; s/^"//; s/"$//; s/^'\''//; s/'\''$//')
   if [[ -z "$value" && "$(basename "$file")" == "helmrelease.yaml" ]]; then
     case "$file" in
-      "$repo_root"/cluster/apps/*)
+      "$repo_root"/cluster/apps/*|"$repo_root"/cluster/platform/keycloak/*|"$repo_root"/cluster/platform/garage/*|"$repo_root"/cluster/platform/renovate/*)
         value=$(awk '/^metadata:/{metadata=1; next} metadata && /^  namespace:/{print $2; exit}' "$file")
         ;;
       *)

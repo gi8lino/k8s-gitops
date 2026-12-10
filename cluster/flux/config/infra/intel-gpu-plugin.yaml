@@ -1,0 +1,28 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: infra-intel-gpu-plugin
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: infra-cilium
+    - name: infra-coredns
+  interval: 20m
+  path: ./cluster/infra/kube-system/intel-gpu-plugin
+  prune: true
+  timeout: 10m
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: cluster
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: cluster-secrets
+      - kind: ConfigMap
+        name: cluster-settings
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-gpg

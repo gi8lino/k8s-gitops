@@ -4,7 +4,10 @@ kind: Kustomization
 resources:
   - cluster.yaml
   - crds.yaml
-  - infra.yaml
-  - apps.yaml
+  - namespaces.yaml
+  - infra/
+  - platform/
+  - apps/
+  - external/
   - networkpolicies.yaml
   - flux-runtime.yaml

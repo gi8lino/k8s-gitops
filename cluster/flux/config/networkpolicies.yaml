@@ -6,7 +6,9 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-    - name: apps
+    - name: infra-cilium
+    - name: infra-coredns
+    - name: infra-envoy-gateway
   interval: 20m
   path: ./cluster/networkpolicies
   prune: true

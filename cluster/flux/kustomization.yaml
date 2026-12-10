@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
   - bootstrap/
   - config/
-  - namespaces/
   - networkpolicies/
   - repositories/
   - vars/

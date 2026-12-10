@@ -2,13 +2,5 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - external-services/
-  - networkpolicies/
-  - clienttrafficpolicy.yaml
-  - envoypatchpolicy.yaml
-  - envoyproxy.yaml
-  - gateway-external.yaml
-  - gateway-internal.yaml
-  - gatewayclass.yaml
-  - helmrelease.yaml
-  - redirect.yaml
+  - controller/
+  - config/

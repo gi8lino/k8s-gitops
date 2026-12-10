@@ -12,6 +12,23 @@ This directory contains useful scripts.
 - **list_helmrelease_namespaces.sh** prints namespaces used by HelmRelease manifests
 - **update_slack_helmrelease_alert.sh** updates HelmRelease alert eventSources with discovered namespaces
 
+## Flux dependency graph
+
+```console
+task hack:check-flux-deps
+```
+
+Requires Python 3, PyYAML and Graphviz (`dot`). Validates the declared Flux
+`dependsOn` graph and regenerates the overview SVG, full DOT/SVG and Markdown
+summary under `cluster/flux/`. The root README embeds the overview SVG, so no
+manual diagram edits are needed when dependencies change.
+
+For validation without rendering, run:
+
+```console
+python3 hack/check_flux_dependencies.py --check
+```
+
 ## check-policy-selectors
 
 ```console
@@ -74,8 +91,8 @@ Unencrypted secret will be automatically decrypted!
 Usage: generate_renovate_app_scopes.sh [OUTPUT_FILE]
 
 Builds .github/renovate/appScopes.json5 with per-app Docker scope rules.
-Scopes come from workload labels and HelmRelease metadata under `cluster/apps`
-and `cluster/infra`.
+Scopes come from workload labels and HelmRelease metadata under `cluster/apps`,
+`cluster/infra`, and `cluster/platform`.
 ```
 
 ## list_helmrelease_namespaces

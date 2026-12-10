@@ -31,18 +31,45 @@ There are also a couple GitHub workflows included in this repository that will h
 
 ## :open_file_folder:&nbsp; Repository Structure
 
-This Git Repository contains the following directories and are ordered below by how Flux will apply them:
+The repository is organized by responsibility, not a mandatory linear deployment order:
 
-- **cluster/flux** directory is where Flux deployments are located
-- **cluster/crds** directory contains CustomResourceDefinitions that need to exist before anything else
-- **cluster/apps** directory (depends on **crds**) is where common applications are located
-- **cluster/networkpolicies** directory (depends on **cilium**) contains network policies
+- **cluster/flux** — Flux bootstrap, sources, shared variables and reconciliation configuration
+- **cluster/namespaces** — centrally provisioned workload namespaces, protected against pruning
+- **cluster/crds** — API extensions
+- **cluster/infra** — Kubernetes networking, storage and controllers
+- **cluster/platform** — shared identity, backup, storage and operations services
+- **cluster/apps** — user-facing application stacks
+- **cluster/external** — integrations with services outside Kubernetes
+- **cluster/networkpolicies** — cluster-wide Cilium network policies
+
+See the [Flux dependency graph](cluster/flux/DEPENDENCIES.md) and [migration and ownership guide](.github/docs/flux-layout.md).
 
 These directories are not tracked by Flux but are useful nonetheless:
 
 - **.github** directory contains GitHub related files
 - **.taskfiles** directory contains [go-task](https://github.com/go-task/task) related files
 - **hack** directory contains useful scripts
+
+---
+
+## Flux dependencies
+
+The graph shows the declared Kustomization reconciliation prerequisites. Arrows
+point from prerequisites to dependent stacks. Transitive edges are omitted for
+readability, and independent leaf stacks with the same prerequisites may share
+one box. The diagram does not represent runtime service dependencies or resource
+ownership.
+
+[![Flux Kustomization dependency graph](cluster/flux/kustomizations.svg)](cluster/flux/kustomizations.svg)
+
+See the [complete dependency graph](cluster/flux/DEPENDENCIES.md) for all explicit
+Kustomization and HelmRelease dependencies.
+
+Regenerate both graphs and the dependency documentation (requires PyYAML and Graphviz):
+
+```bash
+task hack:check-flux-deps
+```
 
 ---
 

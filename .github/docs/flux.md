@@ -95,3 +95,15 @@ For an existing installation, follow the [Flux resource move procedure](https://
 
 Do not combine these steps into one unobserved reconciliation: pruning the old
 inventory before the new owner adopts it can remove Flux itself.
+
+## Repository layout migration
+
+For the split into independent infra, platform, application and external
+Kustomizations on an existing cluster, follow the [staged layout migration](flux-layout.md).
+
+## Namespace provisioning
+
+The `namespaces` Kustomization now provisions workload namespaces independently.
+For an existing installation moving from root-owned namespaces, follow the
+[namespace ownership migration](flux-namespaces.md). The Flux bootstrap namespace
+is still created manually as described above.

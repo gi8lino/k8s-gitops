@@ -1,11 +1,15 @@
 # cluster Directory
 
-This directory is the root of the GitOps stack reconciled by Flux.
-Everything under here is applied declaratively.
+Flux reconciles the paths declared in `flux/config/`. The top-level resource
+aggregates are for local builds, not additional Flux owners.
 
-## Contents
+- **flux** — bootstrap, sources, configuration and variables
+- **namespaces** — independently provisioned, prune-protected workload namespaces
+- **crds** — API extensions
+- **infra** — fundamental Kubernetes components
+- **platform** — shared identity, backup, storage and operations
+- **apps** — application stacks
+- **external** — external system integrations
+- **networkpolicies** — global Cilium policy
 
-- **apps** – application definitions grouped per namespace or stack
-- **crds** – `CustomResourceDefinition` sources Flux applies before apps
-- **flux** – Flux controllers, sources, kustomizations, and shared vars
-- **networkpolicies** – cluster-wide Cilium network policies
+See [dependencies](flux/DEPENDENCIES.md) and the [layout guide](../.github/docs/flux-layout.md).

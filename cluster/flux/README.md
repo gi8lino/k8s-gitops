@@ -12,13 +12,11 @@ controllers themselves are reconciled from the pinned upstream OCI artifact at
 
 ## Contents
 
-- **vars** contains all `Secret` and `ConfigMap` manifests
-- **config** contains Flux manifests
-- **repositories** contains all `HelmRepository` and `kustomizations` for Flux
-- **namespaces** contains all `Namespace` manifests
-- **networkpolicies** containsi `CiliumNetworkPolicy` manifests for Flux
-- **notifications** contains all manifests to configure Slack and GitHub notifications for Flux
-- **webhook** contains all manifests to configure GitHub webhook to Flux
-- **crds.yaml** contains all `CustomResourceDefinition` manifests
-- **apps.yaml** contains all `Kustomization` manifests
-- **networkpolicies.yaml** contains all `CiliumClusterwideNetworkPolicy` manifests for the cluster
+- `config/` contains the Git source and Flux Kustomizations grouped into `infra`, `platform`, `apps`, and `external`.
+- `bootstrap/` owns Flux controllers from the pinned OCI source.
+- `repositories/`, `vars/` and `networkpolicies/` are owned by `cluster`.
+- `../namespaces/` is owned by `namespaces`; Cilium and its downstream stacks wait for it. The Envoy webhook egress policy belongs to `flux-runtime`.
+- `runtime/` is owned by `flux-runtime` and contains notifications and the GitHub receiver.
+- `DEPENDENCIES.md` describes the dependency graph.
+
+See the [layout and migration guide](../../.github/docs/flux-layout.md).

@@ -6,9 +6,7 @@ resources:
   - cilium/
   - cloudflare-operator/
   - cnpg-system/
-  - k8up/
   - kube-system/
   - network/
-  - observability/
   - reloader/
   - storage/
