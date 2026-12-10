@@ -26,7 +26,7 @@ spec:
           - 109
       containers:
         - name: plex
-          image: ghcr.io/linuxserver/plex:1.43.6.11212-fa660d0cd-ls336
+          image: ghcr.io/linuxserver/plex:1.43.6.11212-fa660d0cd-ls337
           env:
             - name: TZ
               value: Europe/Zurich
