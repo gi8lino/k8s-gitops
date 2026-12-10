@@ -23,4 +23,3 @@ resources:
   - reloader.yaml
   - renovate.yaml
   - storage-system.yaml
-  - syncflaer.yaml
