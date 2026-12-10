@@ -50,7 +50,7 @@ spec:
             - name: ECHO__AUTH_MODE
               value: oidc
             - name: ECHO__ALLOW_USER_REGISTRATION
-              value: "true"
+              value: "false"
           envFrom:
             - secretRef:
                 name: echo
