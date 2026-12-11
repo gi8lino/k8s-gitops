@@ -11,4 +11,4 @@ spec:
     headers:
       Authorization: Bearer ${slack-token}
   vars:
-    channel: ${slack_channel}
+    channel: ${slack-channel}
