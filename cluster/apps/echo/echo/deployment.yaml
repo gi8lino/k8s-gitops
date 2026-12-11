@@ -38,6 +38,8 @@ spec:
           env:
             - name: TZ
               value: Europe/Zurich
+            - name: ECHO__CONFIG_DIRECTORY
+              value: /config/resources
             - name: ECHO__METRICS
               value: "true"
             - name: ECHO__PUBLIC_URL
@@ -51,6 +53,10 @@ spec:
               value: oidc
             - name: ECHO__ALLOW_USER_REGISTRATION
               value: "false"
+          volumeMounts:
+            - name: echo-resources
+              mountPath: /config/resources
+              readOnly: true
           envFrom:
             - secretRef:
                 name: echo
@@ -86,3 +92,7 @@ spec:
               memory: 256Mi
               cpu: 100m
       automountServiceAccountToken: false
+      volumes:
+        - name: echo-resources
+          configMap:
+            name: echo-resources

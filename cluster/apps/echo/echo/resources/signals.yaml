@@ -1,0 +1,30 @@
+---
+version: 1
+kind: Signal
+metadata:
+  name: prometheus-watchdog
+  group: hq
+spec:
+  title: prometheus-watchdog
+  ping-alias: prometheus-watchdog
+  schedule:
+    every: 15m
+    grace-period: 1m
+  receivers:
+    - global.slack
+---
+version: 1
+kind: Signal
+metadata:
+  name: snapraid
+  group: hq
+spec:
+  title: snapraid
+  description: snapraid
+  ping-alias: snapraid
+  schedule:
+    cron: "0 2 * * *"
+    timezone: Europe/Zurich
+    grace-period: 15m
+  receivers:
+    - global.slack

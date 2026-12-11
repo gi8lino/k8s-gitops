@@ -1,0 +1,7 @@
+---
+version: 1
+kind: Group
+metadata:
+  name: hq
+spec:
+  title: hq

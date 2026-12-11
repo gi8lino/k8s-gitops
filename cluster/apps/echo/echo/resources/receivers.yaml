@@ -1,0 +1,14 @@
+---
+version: 1
+kind: Receiver
+metadata:
+  name: slack
+  scope: global
+spec:
+  type: webhook
+  preset: slack-bot
+  settings:
+    headers:
+      Authorization: Bearer ${slack-token}
+  vars:
+    channel: ${slack_channel}

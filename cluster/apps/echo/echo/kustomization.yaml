@@ -8,3 +8,14 @@ resources:
   - prometheusrule.yaml
   - secret.yaml
   - service.yaml
+configMapGenerator:
+  - name: echo-resources
+    namespace: echo
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/substitute: disabled
+    files:
+      - resources/groups.yaml
+      - resources/secrets.yaml
+      - resources/receivers.yaml
+      - resources/signals.yaml
