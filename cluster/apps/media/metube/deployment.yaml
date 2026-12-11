@@ -28,7 +28,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: metube
-          image: ghcr.io/alexta69/metube:2026.12.08
+          image: ghcr.io/alexta69/metube:2026.12.11
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
