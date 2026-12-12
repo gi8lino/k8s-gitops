@@ -15,7 +15,7 @@ jobs:
           set -euo pipefail
 
           # renovate depName=mikefarah/yq
-          wget -O /tmp/yq https://github.com/mikefarah/yq/releases/download/v4.44.3/yq_linux_amd64
+          wget -O /tmp/yq https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64
           chmod +x /tmp/yq
 
           CF_URL_V4="https://www.cloudflare.com/ips-v4/"
