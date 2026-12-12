@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.13'
+          python-version: '3.15'
       - name: Generate dependency documentation
         run: |
           python -m pip install -r hack/requirements.txt
