@@ -17,6 +17,13 @@ spec:
     - matches:
         - path:
             type: PathPrefix
+            value: /ping
+      backendRefs:
+        - name: echo
+          port: 8082
+    - matches:
+        - path:
+            type: PathPrefix
             value: /
       backendRefs:
         - name: echo

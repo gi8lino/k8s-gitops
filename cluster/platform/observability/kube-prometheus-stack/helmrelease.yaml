@@ -71,7 +71,7 @@ spec:
           - name: prometheus-watchdog
             webhook_configs:
               - send_resolved: false
-                url: http://echo.echo.svc.cluster.local:8080/ping/prometheus-watchdog
+                url: http://echo.echo.svc.cluster.local:8082/ping/prometheus-watchdog
               - send_resolved: false
                 url: https://echo.tools.${BASE_DOMAIN}/ping/prometheus-watchdog
           - name: slack
