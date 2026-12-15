@@ -19,7 +19,7 @@ id = "me.kumbuka.openapi"
 repository = "kumbuka-me/plugins"
 tag_prefix = "openapi/v"
 asset = "openapi"
-version = "0.1.2"
+version = "0.1.4"
 
 [[plugin]]
 id = "me.kumbuka.syntax-highlighting"
