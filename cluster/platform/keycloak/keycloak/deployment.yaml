@@ -63,7 +63,7 @@ spec:
               mountPath: /providers
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.8.2
+          image: quay.io/keycloak/keycloak:26.8.3
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
