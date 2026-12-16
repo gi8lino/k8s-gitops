@@ -17,5 +17,5 @@ spec:
             namespace: echo
       toPorts:
         - ports:
-            - port: "8082"
+            - port: "8081" # metrics
               protocol: TCP
