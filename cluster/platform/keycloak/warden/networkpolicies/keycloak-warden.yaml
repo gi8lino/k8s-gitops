@@ -16,12 +16,19 @@ spec:
             app.kubernetes.io/name: keycloak
             app.kubernetes.io/component: keycloak
             "k8s:io.kubernetes.pod.namespace": keycloak
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - fromEndpoints:
         - matchLabels:
             app.kubernetes.io/name: keycloak-warden-webui
             app.kubernetes.io/component: webui
       toPorts:
         - ports:
             - port: "8080"
+              protocol: TCP
+            - port: "8081"
               protocol: TCP
   egress:
     - toEndpoints:
