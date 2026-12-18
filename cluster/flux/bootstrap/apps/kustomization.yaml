@@ -6,7 +6,6 @@ resources:
   - echo.yaml
   - filebrowser.yaml
   - gitlab.yaml
-  - healthchecks.yaml
   - kumbuka.yaml
   - media.yaml
   - motus.yaml
