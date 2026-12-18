@@ -1,195 +1,231 @@
 {
-  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
-    "github>gi8lino/k8s-gitops//.github/renovate/commitMessage.json5",
-    "github>gi8lino/k8s-gitops//.github/renovate/labels.json5",
-    "github>gi8lino/k8s-gitops//.github/renovate/appScopes.json5",
-    "github>gi8lino/k8s-gitops//.github/renovate/semanticCommits.json5",
+    'github>gi8lino/k8s-gitops//.github/renovate/commitMessage.json5',
+    'github>gi8lino/k8s-gitops//.github/renovate/labels.json5',
+    'github>gi8lino/k8s-gitops//.github/renovate/appScopes.json5',
+    'github>gi8lino/k8s-gitops//.github/renovate/semanticCommits.json5',
   ],
-  semanticCommits: "enabled",
-  dependencyDashboard: true,
-  prCreation: "immediate",
+  semanticCommits: 'enabled',
+  dependencyDashboard: {
+    enabled: true,
+  },
+  prCreation: 'immediate',
   separateMajorMinor: true,
-  timezone: "Europe/Zurich",
-  assignees: ["gi8lino"],
+  timezone: 'Europe/Zurich',
+  assignees: [
+    'gi8lino',
+  ],
   ignoreDeps: [
-    "ghcr.io/fluxcd/helm-controller",
-    "ghcr.io/fluxcd/image-automation-controller",
-    "ghcr.io/fluxcd/image-reflector-controller",
-    "ghcr.io/fluxcd/kustomize-controller",
-    "ghcr.io/fluxcd/notification-controller",
-    "ghcr.io/fluxcd/source-controller",
+    'ghcr.io/fluxcd/helm-controller',
+    'ghcr.io/fluxcd/image-automation-controller',
+    'ghcr.io/fluxcd/image-reflector-controller',
+    'ghcr.io/fluxcd/kustomize-controller',
+    'ghcr.io/fluxcd/notification-controller',
+    'ghcr.io/fluxcd/source-controller',
   ],
   kubernetes: {
     managerFilePatterns: [
-      "/cluster/apps/.+/(cronjob|daemonset|deployment|statefulset)\\.ya?ml$/",
-      "/cluster/infra/.+/(cronjob|daemonset|deployment|statefulset|prebackuppod)\\.ya?ml$/",
-      "/cluster/platform/.+/(cronjob|daemonset|deployment|statefulset|prebackuppod)\\.ya?ml$/",
+      '/cluster/apps/.+/(cronjob|daemonset|deployment|statefulset)\\.ya?ml$/',
+      '/cluster/infra/.+/(cronjob|daemonset|deployment|statefulset|prebackuppod)\\.ya?ml$/',
+      '/cluster/platform/.+/(cronjob|daemonset|deployment|statefulset|prebackuppod)\\.ya?ml$/',
     ],
   },
-  "helm-values": {
+  'helm-values': {
     managerFilePatterns: [
-      "/cluster/apps/.+/(helmrelease|helmchart)\\.ya?ml$/",
-      "/cluster/infra/.+/(helmrelease|helmchart)\\.ya?ml$/",
-      "/cluster/platform/.+/(helmrelease|helmchart)\\.ya?ml$/",
+      '/cluster/apps/.+/(helmrelease|helmchart)\\.ya?ml$/',
+      '/cluster/infra/.+/(helmrelease|helmchart)\\.ya?ml$/',
+      '/cluster/platform/.+/(helmrelease|helmchart)\\.ya?ml$/',
     ],
   },
   flux: {
     managerFilePatterns: [
-      "/cluster/apps/.+/(helmrelease|helmchart)\\.ya?ml$/",
-      "/cluster/infra/.+/(helmrelease|helmchart)\\.ya?ml$/",
-      "/cluster/platform/.+/(helmrelease|helmchart)\\.ya?ml$/",
-      "/cluster/flux/repositories/helm/.*\\.ya?ml$/",
-      "/cluster/flux/repositories/oci/.*\\.ya?ml$/",
-      "/cluster/flux/repositories/git/.*\\.ya?ml$/",
+      '/cluster/apps/.+/(helmrelease|helmchart)\\.ya?ml$/',
+      '/cluster/infra/.+/(helmrelease|helmchart)\\.ya?ml$/',
+      '/cluster/platform/.+/(helmrelease|helmchart)\\.ya?ml$/',
+      '/cluster/flux/repositories/helm/.*\\.ya?ml$/',
+      '/cluster/flux/repositories/oci/.*\\.ya?ml$/',
+      '/cluster/flux/repositories/git/.*\\.ya?ml$/',
     ],
   },
   customManagers: [
     {
-      customType: "regex",
-      description: "dependencies cloudnative-pg postgres databases",
+      customType: 'regex',
+      description: 'dependencies cloudnative-pg postgres databases',
       managerFilePatterns: [
-        "/cluster/apps/.+/cnpg-cluster\\.yaml$/",
-        "/cluster/infra/.+/cnpg-cluster\\.yaml$/",
-        "/cluster/platform/.+/cnpg-cluster\\.yaml$/",
-      ],
-      matchStrings: ["imageName:\\s*(?<depName>\\S+):(?<currentValue>\\S+)"],
-      datasourceTemplate: "docker",
-      versioningTemplate: "redhat",
-    },
-    {
-      description: "dependencies for sync-cloudflare-nets",
-      customType: "regex",
-      managerFilePatterns: [
-        "/^\\.github/workflows/sync-cloudflare-nets\\.ya?ml$/",
-      ],
-      matchStrings: ["depName=(?<depName>\\S+)\\s+[^\\r\\n]*https://github\\.com/[^\\s]+/releases/download/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)/"],
-      datasourceTemplate: "github-releases",
-    },
-    {
-      description: "Process CRD dependencies",
-      customType: "regex",
-      managerFilePatterns: [
-        "/^cluster\\/(infra|platform)\\/.+\\/crds\\/.+\\.ya?ml$/",
+        '/cluster/apps/.+/cnpg-cluster\\.yaml$/',
+        '/cluster/infra/.+/cnpg-cluster\\.yaml$/',
+        '/cluster/platform/.+/cnpg-cluster\\.yaml$/',
       ],
       matchStrings: [
-        "registryUrl=(?<registryUrl>\\S+) chart=(?<depName>\\S+)\\s+[^\\n]*\\/k8up-(?<currentValue>\\d+\\.\\d+\\.\\d+)\\/",
-        "registryUrl=(?<registryUrl>\\S+) chart=(?<depName>\\S+)\\s+tag:\\s*kube-prometheus-stack-(?<currentValue>\\d+\\.\\d+\\.\\d+)",
-        "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+tag:\\s*(?<currentValue>v?\\d+\\.\\d+\\.\\d+)",
-        "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[^\\n]*https:\\/\\/github\\.com\\/[^\\n]+\\/releases\\/download\\/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)\\/",
+        'imageName:\\s*(?<depName>\\S+):(?<currentValue>\\S+)',
       ],
-      datasourceTemplate: "{{#if datasource}}{{{datasource}}}{{else}}helm{{/if}}",
-      versioningTemplate: "{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}",
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'redhat',
     },
     {
-      description: "Process raw GitHub URLs",
-      customType: "regex",
+      description: 'dependencies for sync-cloudflare-nets',
+      customType: 'regex',
       managerFilePatterns: [
-        "/cluster/apps/.+/kustomization\\.ya?ml$/",
-        "/cluster/infra/.+/kustomization\\.ya?ml$/",
-        "/cluster/platform/.+/kustomization\\.ya?ml$/",
+        '/^\\.github/workflows/sync-cloudflare-nets\\.ya?ml$/',
       ],
       matchStrings: [
-        "https://raw\\.githubusercontent\\.com/(?<depName>[\\w\\-]+/[\\w\\-]+)/(?<currentValue>v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)/",
+        'depName=(?<depName>\\S+)\\s+[^\\r\\n]*https://github\\.com/[^\\s]+/releases/download/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)/',
       ],
-      datasourceTemplate: "github-releases",
-      versioningTemplate: "semver",
+      datasourceTemplate: 'github-releases',
     },
     {
-      description: "Keycloak Snitch GitHub releases",
-      customType: "regex",
+      description: 'Process CRD dependencies',
+      customType: 'regex',
       managerFilePatterns: [
-        "/cluster/platform/keycloak/keycloak/deployment\\.ya?ml$/",
+        '/^cluster\\/(infra|platform)\\/.+\\/crds\\/.+\\.ya?ml$/',
       ],
       matchStrings: [
-        "# renovate: datasource=github-releases depName=gi8lino/keycloak-snitch\\s+- name: SNITCH_VERSION\\s+value: [\"'](?<currentValue>v\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)[\"']",
+        'registryUrl=(?<registryUrl>\\S+) chart=(?<depName>\\S+)\\s+[^\\n]*\\/k8up-(?<currentValue>\\d+\\.\\d+\\.\\d+)\\/',
+        'registryUrl=(?<registryUrl>\\S+) chart=(?<depName>\\S+)\\s+tag:\\s*kube-prometheus-stack-(?<currentValue>\\d+\\.\\d+\\.\\d+)',
+        'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+tag:\\s*(?<currentValue>v?\\d+\\.\\d+\\.\\d+)',
+        'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[^\\n]*https:\\/\\/github\\.com\\/[^\\n]+\\/releases\\/download\\/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)\\/',
       ],
-      datasourceTemplate: "github-releases",
-      depNameTemplate: "gi8lino/keycloak-snitch",
-      versioningTemplate: "semver",
+      datasourceTemplate: '{{#if datasource}}{{{datasource}}}{{else}}helm{{/if}}',
+      versioningTemplate: '{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}',
     },
     {
-      "customType": "regex",
-      "description": "Kumbuka CLI release",
-      "managerFilePatterns": [
-        "/^\\.github\\/workflows\\/docs\\.yaml$/"
+      description: 'Process raw GitHub URLs',
+      customType: 'regex',
+      managerFilePatterns: [
+        '/cluster/apps/.+/kustomization\\.ya?ml$/',
+        '/cluster/infra/.+/kustomization\\.ya?ml$/',
+        '/cluster/platform/.+/kustomization\\.ya?ml$/',
       ],
-      "matchStrings": [
-        "KUMBUKA_VERSION:\\s*[\"']?(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      matchStrings: [
+        'https://raw\\.githubusercontent\\.com/(?<depName>[\\w\\-]+/[\\w\\-]+)/(?<currentValue>v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)/',
       ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "kumbuka-me/cli",
-      "versioningTemplate": "semver"
+      datasourceTemplate: 'github-releases',
+      versioningTemplate: 'semver',
     },
     {
-      "customType": "regex",
-      "description": "Kumbuka plugins",
-      "managerFilePatterns": [
-        "/^docs/\\.kumbukaplugins$/"
+      description: 'Keycloak Snitch GitHub releases',
+      customType: 'regex',
+      managerFilePatterns: [
+        '/cluster/platform/keycloak/keycloak/deployment\\.ya?ml$/',
       ],
-      "matchStrings": [
-        "repository\\s*=\\s*\"kumbuka-me/plugins\"\\s+tag_prefix\\s*=\\s*\"(?<depName>[a-z0-9-]+)/v\"\\s+asset\\s*=\\s*\"[a-z0-9-]+\"\\s+version\\s*=\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+      matchStrings: [
+        '# renovate: datasource=github-releases depName=gi8lino/keycloak-snitch\\s+- name: SNITCH_VERSION\\s+value: ["\'](?<currentValue>v\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)["\']',
       ],
-      "datasourceTemplate": "github-releases",
-      "packageNameTemplate": "kumbuka-me/plugins",
-      "extractVersionTemplate": "^{{{depName}}}/v(?<version>\\d+\\.\\d+\\.\\d+)$",
-      "versioningTemplate": "semver"
+      datasourceTemplate: 'github-releases',
+      depNameTemplate: 'gi8lino/keycloak-snitch',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      description: 'Kumbuka CLI release',
+      managerFilePatterns: [
+        '/^\\.github\\/workflows\\/docs\\.yaml$/',
+      ],
+      matchStrings: [
+        'KUMBUKA_VERSION:\\s*["\']?(?<currentValue>v\\d+\\.\\d+\\.\\d+)',
+      ],
+      datasourceTemplate: 'github-releases',
+      depNameTemplate: 'kumbuka-me/cli',
+      versioningTemplate: 'semver',
+    },
+    {
+      customType: 'regex',
+      description: 'Kumbuka plugins',
+      managerFilePatterns: [
+        '/^docs/\\.kumbukaplugins$/',
+      ],
+      matchStrings: [
+        'repository\\s*=\\s*"kumbuka-me/plugins"\\s+tag_prefix\\s*=\\s*"(?<depName>[a-z0-9-]+)/v"\\s+asset\\s*=\\s*"[a-z0-9-]+"\\s+version\\s*=\\s*"(?<currentValue>\\d+\\.\\d+\\.\\d+)"',
+      ],
+      datasourceTemplate: 'github-releases',
+      packageNameTemplate: 'kumbuka-me/plugins',
+      extractVersionTemplate: '^{{{depName}}}/v(?<version>\\d+\\.\\d+\\.\\d+)$',
+      versioningTemplate: 'semver',
     },
   ],
   packageRules: [
     {
-      description: "Update the pinned Flux controller bundle through reviewed PRs",
-      matchManagers: ["flux"],
-      matchDatasources: ["docker"],
-      matchPackageNames: ["ghcr.io/fluxcd/flux-manifests"],
-      versioning: "semver",
+      description: 'Update the pinned Flux controller bundle through reviewed PRs',
+      matchManagers: [
+        'flux',
+      ],
+      matchDatasources: [
+        'docker',
+      ],
+      matchPackageNames: [
+        'ghcr.io/fluxcd/flux-manifests',
+      ],
+      versioning: 'semver',
       pinDigests: true,
       automerge: false,
-      semanticCommitScope: "flux",
+      semanticCommitScope: 'flux',
     },
     {
-      description: "Separate cnpg-cluster releases",
-      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
-      additionalBranchPrefix: "{{packageFileDir}}-",
+      description: 'Separate cnpg-cluster releases',
+      matchPackageNames: [
+        'ghcr.io/cloudnative-pg/postgresql',
+      ],
+      additionalBranchPrefix: '{{packageFileDir}}-',
       major: {
         enabled: true,
       },
     },
     {
-      description: "Separate valkey releases",
-      matchPackageNames: ["valkey/valkey"],
-      additionalBranchPrefix: "{{packageFileDir}}-",
-    },
-    {
-      description: "Special versioning for linuxserver.io sabnzbd image",
-      matchDatasources: ["docker"],
-      versioning: "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$",
-      matchPackageNames: ["/^ghcr\\.io\\/linuxserver\\/sabnzbd$/"],
-    },
-    {
-      description: "Special versioning for linuxserver.io images",
-      matchDatasources: ["docker"],
-      versioning: "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.?(?<build>\\d+)?(?:.*)?-ls(?<revision>\\d+)$",
+      description: 'Separate valkey releases',
       matchPackageNames: [
-        "/^ghcr\\.io\\/linuxserver\\/(plex|prowlarr|radarr|sonarr|tautulli)$/",
+        'valkey/valkey',
+      ],
+      additionalBranchPrefix: '{{packageFileDir}}-',
+    },
+    {
+      description: 'Special versioning for linuxserver.io sabnzbd image',
+      matchDatasources: [
+        'docker',
+      ],
+      versioning: 'regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$',
+      matchPackageNames: [
+        '/^ghcr\\.io\\/linuxserver\\/sabnzbd$/',
       ],
     },
     {
-      description: "Auto merge containers",
-      matchDatasources: ["docker"],
-      automerge: true,
-      automergeType: "branch",
-      ignoreTests: true,
-      matchUpdateTypes: ["minor", "patch"],
-      matchPackageNames: ["renovate/renovate"],
+      description: 'Special versioning for linuxserver.io images',
+      matchDatasources: [
+        'docker',
+      ],
+      versioning: 'regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.?(?<build>\\d+)?(?:.*)?-ls(?<revision>\\d+)$',
+      matchPackageNames: [
+        '/^ghcr\\.io\\/linuxserver\\/(plex|prowlarr|radarr|sonarr|tautulli)$/',
+      ],
     },
     {
-      groupName: "GitLab and GitLab Runner",
-      matchDatasources: ["helm"],
-      matchPackageNames: ["gitlab", "gitlab-runner"],
+      description: 'Auto merge containers',
+      matchDatasources: [
+        'docker',
+      ],
+      automerge: true,
+      automergeType: 'branch',
+      ignoreTests: true,
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
+      matchPackageNames: [
+        'renovate/renovate',
+      ],
+    },
+    {
+      groupName: 'GitLab and GitLab Runner',
+      matchDatasources: [
+        'helm',
+      ],
+      matchPackageNames: [
+        'gitlab',
+        'gitlab-runner',
+      ],
     },
   ],
-  "pre-commit": {
+  'pre-commit': {
     enabled: true,
   },
 }
