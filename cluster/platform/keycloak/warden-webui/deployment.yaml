@@ -31,7 +31,7 @@ spec:
             - --http.warden.address=http://keycloak-warden:8081/healthz
       containers:
         - name: warden-webui
-          image: ghcr.io/gi8lino/keycloak-warden-webui:v0.37.1
+          image: ghcr.io/gi8lino/keycloak-warden-webui:v0.39.3
           imagePullPolicy: IfNotPresent
           envFrom:
             - secretRef:
