@@ -25,6 +25,6 @@ spec:
   schedule:
     cron: "0 2 * * *"
     timezone: Europe/Zurich
-    grace-period: 15m
+    grace-period: 60m
   receivers:
     - global.slack
