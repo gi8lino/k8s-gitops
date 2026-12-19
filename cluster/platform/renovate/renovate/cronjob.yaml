@@ -38,7 +38,7 @@ spec:
                   memory: 16Mi
           containers:
             - name: renovate
-              image: renovate/renovate:45.43.8
+              image: renovate/renovate:45.44.0
               env:
                 - name: LOG_LEVEL
                   value: debug
