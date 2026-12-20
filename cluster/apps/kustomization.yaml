@@ -6,7 +6,6 @@ resources:
   - echo/
   - filebrowser/
   - gitlab/
-  - healthchecks/
   - kumbuka/
   - media/
   - motus/

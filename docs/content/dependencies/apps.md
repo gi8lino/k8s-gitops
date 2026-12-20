@@ -7,7 +7,6 @@ flowchart TD
     n0["app-gitlab<br/>app-nextcloud"]:::app
     n1["app-echo<br/>app-kumbuka<br/>app-motus"]:::app
     n2["app-debug"]:::app
-    n3["app-healthchecks<br/>app-media"]:::app
     n4["app-filebrowser"]:::app
     n5["infra-barman-cloud"]:::infra
     n6["infra-gateways"]:::infra
