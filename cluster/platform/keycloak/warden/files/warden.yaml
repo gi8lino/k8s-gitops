@@ -27,14 +27,8 @@ destinations:
   webhook:
     slack-bot:
       send-resolved: true
-      url: https://slack.com/api/chat.postMessage
+      preset: builtin:slack-bot
       headers:
         Authorization: env:SLACK_AUTHORIZATION
-      body-template: file:/config/templates/slack.json.tmpl
       template-vars:
         channel: env:SLACK_CHANNEL
-      response:
-        json:
-          pointer: /ok
-          equals: true
-          error-pointer: /error
