@@ -35,7 +35,7 @@ spec:
               memory: 16Mi
       containers:
         - name: echo
-          image: ghcr.io/containeroo/echo:v0.33.0
+          image: ghcr.io/containeroo/echo:v0.34.1
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
