@@ -104,7 +104,7 @@ spec:
               repeat_interval: 15m
               group_wait: 0s
               group_interval: 10s
-              continue: true
+              continue: false
             - receiver: blackhole
               matchers:
                 - alertname = InfoInhibitor
