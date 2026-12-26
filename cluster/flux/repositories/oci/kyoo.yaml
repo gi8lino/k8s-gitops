@@ -8,4 +8,4 @@ spec:
   url: oci://ghcr.io/zoriya/helm-charts/kyoo
   interval: 20m
   ref:
-    tag: 5.3.0
+    tag: 5.5.0
