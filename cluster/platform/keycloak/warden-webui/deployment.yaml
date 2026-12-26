@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: never
-          image: ghcr.io/containeroo/never:v0.13.3
+          image: ghcr.io/containeroo/never:v0.13.4
           args:
             - --http.warden.address=http://keycloak-warden:8081/healthz
       containers:
