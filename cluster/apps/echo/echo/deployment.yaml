@@ -22,7 +22,7 @@ spec:
     spec:
       initContainers:
         - name: never
-          image: ghcr.io/containeroo/never:v0.13.3
+          image: ghcr.io/containeroo/never:v0.13.4
           args:
             - --http.echo.address=https://echo-postgres-healthz:8000/healthz
             - --http.echo.skip-tls-verify=true
