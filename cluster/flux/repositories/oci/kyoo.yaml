@@ -1,0 +1,11 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: kyoo
+  namespace: flux-system
+spec:
+  url: oci://ghcr.io/zoriya/helm-charts/kyoo
+  interval: 20m
+  ref:
+    tag: 5.3.0

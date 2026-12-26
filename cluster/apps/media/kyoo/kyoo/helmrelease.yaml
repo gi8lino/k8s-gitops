@@ -1,0 +1,76 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kyoo
+  namespace: media
+spec:
+  interval: 20m
+  driftDetection:
+    mode: enabled
+  chartRef:
+    kind: OCIRepository
+    name: kyoo
+    namespace: flux-system
+  values:
+    global:
+      podLabels:
+        kyoo.io/stack: kyoo
+      securityContext:
+        supplementalGroups:
+          - 2000
+      postgres:
+        shared:
+          host: kyoo-postgres-rw
+          existingSecret: kyoo-postgres-app
+          userKey: username
+          passwordKey: password
+    postgres:
+      enabled: false
+    kyoo:
+      address: https://kyoo.${BASE_DOMAIN}
+      auth:
+        guestClaims: '{"permissions": [], "verified": false}'
+    contentdatabase:
+      tmdb:
+        existingSecret: kyoo
+      tvdb:
+        existingSecret: kyoo
+    api:
+      persistence:
+        storageClass: nvme
+    auth:
+      persistence:
+        storageClass: nvme
+    transcoder:
+      persistence:
+        storageClass: nvme
+    traefikproxy:
+      enabled: true
+      traefik:
+        extraArgs:
+          - "--entryPoints.web.address=:80/tcp"
+          - "--entryPoints.web.forwardedHeaders.insecure=true"
+          - "--log.level=INFO"
+          - "--accesslog=true"
+          - "--accesslog.fields.queryparameters.defaultmode=drop"
+          - "--providers.file.filename=/dynamic_config/dynamic_config.yaml"
+      podLabels:
+        kyoo.io/proxy: "true"
+    media:
+      volumes:
+        - name: movies
+          hostPath:
+            path: /mnt/storage/filme
+            type: Directory
+        - name: series
+          hostPath:
+            path: /mnt/storage/serien
+            type: Directory
+      volumeMounts:
+        - name: movies
+          mountPath: /media/filme
+          readOnly: true
+        - name: series
+          mountPath: /media/serien
+          readOnly: true
