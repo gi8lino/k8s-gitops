@@ -4,4 +4,3 @@ kind: Kustomization
 resources:
   - envoy-gateway.yaml
   - flux-manifests.yaml
-  - kyoo.yaml
