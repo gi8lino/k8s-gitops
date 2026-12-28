@@ -39,7 +39,7 @@ spec:
               memory: 16Mi
       containers:
         - name: nginx
-          image: ghcr.io/nginx/nginx-unprivileged:1.31.11@sha256:5eaa31d10e7c17074c2d5ab0fe71e7a232682ed896e5f909905343b9a3a1ea64
+          image: ghcr.io/nginx/nginx-unprivileged:1.31.11@sha256:efc9f1357984b0ca81295e7cec993b6d5dd3d9c366a7ef86bf1c5551e020d0b3
           ports:
             - name: http
               containerPort: 8080
