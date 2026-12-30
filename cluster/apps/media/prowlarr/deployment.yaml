@@ -49,7 +49,7 @@ spec:
               mountPath: /config
       containers:
         - name: prowlarr
-          image: ghcr.io/linuxserver/prowlarr:3.2.1.5871-ls174
+          image: ghcr.io/linuxserver/prowlarr:3.2.1.5871-ls175
           env:
             - name: PGID
               value: "2000"
