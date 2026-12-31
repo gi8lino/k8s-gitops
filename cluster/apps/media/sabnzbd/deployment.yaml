@@ -46,7 +46,7 @@ spec:
               mountPath: /submux
       containers:
         - name: sabnzbd
-          image: ghcr.io/linuxserver/sabnzbd:5.2.1-ls290
+          image: ghcr.io/linuxserver/sabnzbd:5.2.1-ls291
           env:
             - name: TZ
               value: Europe/Zurich
