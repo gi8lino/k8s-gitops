@@ -30,7 +30,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: echo "FLATE_BASE=$(git merge-base "$BASE_SHA" HEAD)" >> "$GITHUB_ENV"
       - name: Set up flate
-        uses: home-operations/flate/action@90cd40f400e6c81eda8aaac2be9766e9181790fc # v0.8.3
+        uses: home-operations/flate/action@6049081f759d84ce77f8d15d3fbd865a8361c677 # v0.8.4
         with:
           base: ${{ env.FLATE_BASE }}
           cache: true
